@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 client: Runova CRM
 title: My own CRM product for home-improvement contractors
 headlineMetric: Lead to production in one system, with an AI Coworker built in
