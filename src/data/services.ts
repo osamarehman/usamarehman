@@ -93,6 +93,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. That server costs about $25 a month and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
+        q: 'How long does it take to set up?',
+        a: 'Within 30 days. Everything is set up and running on your own server in that time.',
+      },
+      {
         q: 'How are changes shipped after launch?',
         a: 'Through a review-and-deploy pipeline. Each change is gated on tests, reviewed by Claude and rolled back automatically if it fails. For Capitol Improvements it has shipped more than 300 changes, each gated on 4,100+ automated tests.',
       },
