@@ -1,0 +1,157 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '../../components/Icons';
+import { SITE } from '../../data/site';
+import { getPosts, readingMinutes, formatDate } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
+const url = new URL(`/blog/${post.id}`, SITE.url).toString();
+
+const work = await getCollection('work', ({ data: item }) => !item.draft);
+const related = data.related
+  .map((slug) => work.find((entry) => entry.id === slug))
+  .filter((entry): entry is CollectionEntry<'work'> => Boolean(entry));
+
+const posts = await getPosts();
+const index = posts.findIndex((item) => item.id === post.id);
+const older = posts[index + 1];
+---
+
+<BaseLayout title={`${data.title} | Usama Rehman`} description={data.description} type="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={data.pubDate.toISOString()} />
+    {data.updatedDate && <meta property="article:modified_time" content={data.updatedDate.toISOString()} />}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: data.title,
+          description: data.description,
+          url,
+          mainEntityOfPage: url,
+          datePublished: data.pubDate.toISOString(),
+          dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+          keywords: data.tags.join(', ') || undefined,
+          author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+          publisher: { '@type': 'Person', name: SITE.name, url: SITE.url },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+            { '@type': 'ListItem', position: 2, name: 'Notes', item: new URL('/blog', SITE.url).toString() },
+            { '@type': 'ListItem', position: 3, name: data.title, item: url },
+          ],
+        },
+      ],
+    })} />
+  </Fragment>
+
+  <article class="case-page blog-post">
+    <header class="case-hero shell" data-reveal>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog"><ArrowLeft size={13} /> All notes</a><span>/</span><span>{formatDate(data.pubDate)}</span></nav>
+      <p class="mono-label">Notes // {data.tags[0] ?? 'from production'}</p>
+      <h1>{data.title}</h1>
+      <p class="blog-lead">{data.description}</p>
+      <dl class="case-meta">
+        <div><dt>Published</dt><dd><time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>{data.updatedDate && <> · updated <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time></>}</dd></div>
+        <div><dt>Reading time</dt><dd>{minutes} min</dd></div>
+        <div><dt>Written by</dt><dd>{SITE.name}, {SITE.role}</dd></div>
+      </dl>
+    </header>
+
+    <div class="case-body shell">
+      <aside class="case-body-aside" data-reveal>
+        <p class="mono-label">Post</p>
+        <span>{minutes} min read</span>
+        {data.tags.map((tag) => <span>{tag}</span>)}
+        <a href="/#contact">Start a project ↗</a>
+      </aside>
+      <div class="case-sections">
+        <div class="case-prose blog-prose"><Content /></div>
+
+        <section class="blog-cta" aria-labelledby="blog-cta-title">
+          <p class="mono-label">Your turn</p>
+          <h2 id="blog-cta-title">Send me the workflow that costs you the most hours.</h2>
+          <p>I read every message myself and reply with what I would build, or with the off-the-shelf tool to buy instead.</p>
+          <a class="button" href="/#contact">Start a project <ArrowRight size={15} /></a>
+        </section>
+
+        {related.length > 0 && (
+          <section class="blog-related" aria-labelledby="blog-related-title">
+            <p class="mono-label">Related work</p>
+            <h2 id="blog-related-title" class="visually-hidden">Related case studies</h2>
+            <ul>
+              {related.map((entry) => (
+                <li><a href={`/work/${entry.id}`}><span><small>{entry.data.client}</small>{entry.data.title}</span><ArrowUpRight size={18} /></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+
+    {older && (
+      <nav class="next-project shell" aria-label="Previous post" data-reveal>
+        <span class="mono-label">Previous post</span>
+        <a href={`/blog/${older.id}`}><span><small>{formatDate(older.data.pubDate)}</small>{older.data.title}</span><ArrowRight size={30} /></a>
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post .case-hero h1 { max-width: 22ch; }
+  .blog-lead { max-width: 58ch; margin-top: 26px; color: var(--muted); font-size: 17px; line-height: 1.7; }
+  .blog-post .case-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Long-form prose on top of the case-study styles. */
+  .blog-prose { padding-top: 0; border-top: 0; }
+  .blog-prose :global(h2) { max-width: 24ch; margin-top: 56px; }
+  .blog-prose :global(h2:first-child) { margin-top: 0; }
+  .blog-prose :global(h3) { margin-top: 36px; margin-bottom: 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .blog-prose :global(p) { margin-top: 18px; }
+  .blog-prose :global(ol) { padding-left: 22px; color: var(--muted); }
+  .blog-prose :global(ol li) { margin-top: 13px; padding-left: 6px; font-size: 15px; line-height: 1.65; }
+  .blog-prose :global(ul), .blog-prose :global(ol) { margin-top: 18px; }
+  .blog-prose :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .blog-prose :global(strong) { color: var(--ink); font-weight: 600; }
+  .blog-prose :global(blockquote) { margin: 28px 0 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); }
+  .blog-prose :global(code) { padding: 1px 5px; border-radius: 4px; background: var(--surface-2); font-family: 'JetBrains Mono Variable', monospace; font-size: 0.88em; }
+  .blog-prose :global(pre) { margin-top: 24px; overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); font-size: 13px; line-height: 1.6; }
+  .blog-prose :global(pre code) { padding: 0; background: none; }
+  .blog-prose :global(table) { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 14px; }
+  .blog-prose :global(th), .blog-prose :global(td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .blog-prose :global(th) { font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; text-transform: uppercase; color: var(--muted); }
+  .blog-prose :global(img) { max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; }
+
+  .blog-cta { margin-top: 70px; padding: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .blog-cta h2 { max-width: 20ch; }
+  .blog-cta > p:not(.mono-label) { max-width: 52ch; margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .blog-cta .button { margin-top: 26px; }
+  .blog-related { margin-top: 50px; }
+  .blog-related ul { margin-top: 16px; list-style: none; padding: 0; }
+  .blog-related li a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .blog-related li:last-child a { border-bottom: 1px solid var(--line); }
+  .blog-related small { display: block; margin-bottom: 4px; color: var(--muted); font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; text-transform: uppercase; }
+  .blog-related li a:hover { color: var(--accent); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .blog-post .case-meta { grid-template-columns: 1fr; gap: 16px; }
+    .blog-post .case-body-aside { display: none; }
+    .blog-prose :global(table) { display: block; overflow-x: auto; }
+    .blog-cta { padding: 24px; }
+  }
+</style>
