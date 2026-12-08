@@ -19,6 +19,8 @@ interface Props {
   type?: 'website' | 'article';
   /** Page-specific JSON-LD nodes, added to the shared WebSite and Person graph. */
   schema?: Record<string, unknown>[];
+  /** Emit noindex instead of the default robots meta (one robots tag per page). */
+  noindex?: boolean;
 }
 
 const {
@@ -36,10 +38,10 @@ const socialImage = new URL(image, Astro.site ?? SITE.url);
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={Astro.props.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#0d0d0f" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
