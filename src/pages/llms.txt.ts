@@ -35,6 +35,7 @@ ${clientWork.map(caseLine).join('\n')}
 
 - [Runova](https://runova.dev): runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.
 ${productWork.map(caseLine).join('\n')}
+- [Runova CRM public demo](https://crm.runova.dev): the live demo of Runova CRM, with demo data.
 
 ## Pages
 
