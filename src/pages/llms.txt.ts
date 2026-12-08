@@ -1,0 +1,58 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../data/site';
+
+// /llms.txt (https://llmstxt.org): the entity facts and the page list in one plain file for AI crawlers.
+// Built from the same content collection as /work, so a new or renamed case study shows up here on the next build.
+// Track-record figures follow the company brain: 47 contracts, 4,560 hours, since 2022.
+
+const url = (path: string) => new URL(path, SITE.url).toString().replace(/\/$/, '');
+const oneLine = (value: string) => value.replace(/\s+/g, ' ').trim();
+
+export const GET: APIRoute = async () => {
+  const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  const clientWork = work.filter((entry) => entry.data.category === 'client');
+  const productWork = work.filter((entry) => entry.data.category === 'product');
+  const caseLine = (entry: (typeof work)[number]) =>
+    `- [${entry.data.client}: ${oneLine(entry.data.title)}](${url(`/work/${entry.id}`)}): ${oneLine(entry.data.headlineMetric)}.`;
+
+  const text = `# ${SITE.name}
+
+> ${SITE.name} is an independent systems and AI engineer based in ${SITE.location} (${SITE.timezone}), working remotely with businesses in the US, Australia and Europe. He builds custom CRMs, AI phone agents, member portals and coded automations for businesses that have outgrown their CRM, billing system or no-code workflows, deploys them on a server the client owns, and stays on to run them.
+
+Facts:
+- 30+ clients since 2022, mainly roofing and construction, gyms and coaching, and M&A.
+- Upwork: Top Rated Plus, 100% Job Success, 47 contracts, 4,560 hours, since 2022.
+- Builds in ordinary code in a repo the client owns. No n8n, Zapier or Make in new builds. Typical hosting is one server in the client's own cloud account, about $25 a month, with encrypted backups and a runbook.
+- Works US and Australian business hours.
+- To start a project: send the workflow that costs the most hours through the contact form at ${SITE.url}/#contact or email ${SITE.email}.
+
+## Case studies
+
+${clientWork.map(caseLine).join('\n')}
+
+## Products
+
+- [Runova](https://runova.dev): runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.
+${productWork.map(caseLine).join('\n')}
+
+## Pages
+
+- [Home](${url('/')}): services, products, about, how I work and contact.
+- [All work](${url('/work')}): every case study.
+
+## Profiles
+
+- [LinkedIn](${SITE.links.linkedin})
+- [Upwork](${SITE.links.upwork})
+- [GitHub](${SITE.links.github})
+- [X](${SITE.links.x})
+
+## Contact
+
+- Email: ${SITE.email}
+- Contact form: ${SITE.url}/#contact
+`;
+
+  return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
