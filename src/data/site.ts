@@ -28,8 +28,8 @@ export const CLIENTS = [
 ];
 
 export const PROOF_STATS = [
-  { value: '46', label: 'completed jobs on Upwork' },
-  { value: '5,000+', label: 'hours on Upwork' },
+  { value: '47', label: 'contracts on Upwork' },
+  { value: '4,560', label: 'hours on Upwork' },
   { value: '100%', label: 'Job Success' },
   { value: '4.9', label: 'from 22 reviews' },
   { value: '$200K+', label: 'earned on Upwork' },
@@ -137,23 +137,15 @@ export const PROCESS = [
 export const PRODUCTS = [
   {
     index: '02',
-    name: 'ShipDeck',
-    status: 'Public beta',
-    description: 'A persistent browser terminal on your own server for running Claude Code. Managed provisioning, domains, Stripe billing and an MCP server of 25 tools.',
+    name: 'Runova',
+    status: 'Web, iOS and Android',
+    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own. Sessions survive closed tabs and dropped connections. The phone apps run the same agents, and rooms let agents on different machines message each other.',
     proof: '165 changes gated, reviewed, merged and deployed against 832 backend tests.',
-    href: 'https://app.shipdeck.dev',
+    href: 'https://runova.dev',
     art: 'terminal',
   },
   {
     index: '03',
-    name: 'Runova',
-    status: 'iOS and Android',
-    description: 'Runs Claude Code agents from a phone. Rooms let agents on different machines message each other.',
-    proof: 'iOS and Android from one Kotlin codebase.',
-    art: 'mobile',
-  },
-  {
-    index: '04',
     name: 'SureCaller',
     status: 'Closed testing',
     description: 'An Android caller-ID app, in closed testing on Google Play.',
@@ -161,7 +153,7 @@ export const PRODUCTS = [
     art: 'caller',
   },
   {
-    index: '05',
+    index: '04',
     name: 'Hisaab',
     status: 'In testing',
     description: 'An expense tracker in testing with a small group of users.',
