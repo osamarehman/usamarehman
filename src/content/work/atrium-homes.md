@@ -7,6 +7,9 @@ subtitle: Home builder, Perth, Australia. Sep 2026 to present
 type: Job tracker
 summary: >-
   A home builder in Perth sent me their Excel tracker. I sent back a working demo the same day and found 10 defects in the workbook. The job tracker was live on their own server within four weeks.
+seoTitle: "Excel tracker to job-tracking app: Atrium Homes | Usama Rehman"
+description: >-
+  Live in four weeks: a Perth home builder moved from an Excel tracker with 10 defects to a job tracker on its own server, with nightly backups.
 challenge: >-
   Every job ran through one Excel workbook. It had 10 defects nobody had spotted, and it could not show who was allowed to see what.
 architecture: >-

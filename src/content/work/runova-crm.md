@@ -7,6 +7,9 @@ subtitle: My own product, in active development. Public demo with demo data
 type: Product
 summary: >-
   My own CRM product for home-improvement contractors, in active development. It has lead, sales, sold and production pipelines on a job board, a 7-step appointment workflow, estimate builders per trade, proposals, an install board, production and staff calendars, and an AI Coworker chat.
+seoTitle: "Runova CRM: a CRM for home-improvement contractors | Usama Rehman"
+description: >-
+  Runova CRM is my own product for home-improvement contractors: lead, sales, sold and production pipelines, estimates for 6 trades and an AI Coworker.
 challenge: >-
   Home-improvement teams move a job through distinct lead, sales, sold and production workflows. Runova brings those steps, the schedule, the paperwork and the customer record into one product.
 architecture: >-

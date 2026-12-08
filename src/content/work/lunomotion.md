@@ -7,6 +7,9 @@ subtitle: Automation agency. Dec 2025 to Jun 2026
 type: Agency engineering
 summary: >-
   An automation agency hired me for one automation and re-engaged me under 8 more statements of work. The work covered M&A deal sourcing, sign manufacturing, hotels and solar sales.
+seoTitle: "M&A deal sourcing and n8n rebuilds: LunoMotion | Usama Rehman"
+description: >-
+  Hired for one automation, re-engaged for 8 more statements of work: M&A deal sourcing across 21,697 companies and 11 n8n workflows replaced with code.
 challenge: >-
   The agency's clients had outgrown their no-code workflows and needed real applications behind them.
 architecture: >-

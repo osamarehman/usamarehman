@@ -8,6 +8,9 @@ type: Custom CRM
 stack: [Flask, React, PostgreSQL, VAPI, Strapi 5, Claude]
 summary: >-
   I built Capitol Improvements a CRM from scratch with trade estimating, an in-home sales deck and e-signature. I moved 2,479 contacts and 2,704 jobs across from LEAP with 0 errors, and new records sync every 15 minutes. They kept me for three years.
+seoTitle: "Roofing CRM and LEAP migration: Capitol Improvements | Usama Rehman"
+description: >-
+  2,479 contacts and 2,704 jobs moved from LEAP with 0 errors into a custom roofing CRM with trade estimating, e-signature and an AI phone agent.
 challenge: >-
   The company ran on LEAP and needed its own system for estimating per trade, selling in the home and signing on the spot, without losing years of contacts and jobs.
 architecture: >-

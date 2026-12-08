@@ -8,5 +8,6 @@ type: Configurator
 stack: [Next.js]
 summary: >-
   A heat pump configurator in Next.js in German, French and English for a company in Switzerland.
+seoTitle: "Heat pump configurator in three languages: Climartis | Usama Rehman"
 kind: configurator
 ---
