@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowRight, ArrowUpRight } from '../../components/Icons';
+import { SERVICES_INDEX, SERVICE_PAGES } from '../../data/services';
+import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
+
+const pageUrl = absolute('/services');
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    name: SERVICES_INDEX.title,
+    description: SERVICES_INDEX.description,
+    url: pageUrl,
+    isPartOf: ref(WEBSITE_ID),
+    about: ref(PERSON_ID),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: SERVICE_PAGES.map((service, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: service.name,
+        url: absolute(`/services/${service.slug}`),
+      })),
+    },
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+  ]),
+];
+---
+
+<BaseLayout title={SERVICES_INDEX.title} description={SERVICES_INDEX.description} schema={schema}>
+
+  <header class="page-hero shell services-hero">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs service-breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Services</li>
+      </ol>
+    </nav>
+    <span class="mono-label service-kicker">Services // seven things I build</span>
+    <h1>{SERVICES_INDEX.h1}</h1>
+    <p class="service-answer">{SERVICES_INDEX.entity}</p>
+  </header>
+
+  <section class="services-index shell" aria-label="All services">
+    {SERVICE_PAGES.map((service, index) => (
+      <a class="services-index-card" href={`/services/${service.slug}`} data-reveal data-spotlight>
+        <span class="mono-label"><span>{String(index + 1).padStart(2, '0')}</span> / 07</span>
+        <h2>{service.name}</h2>
+        <p>{service.short}</p>
+        <strong>{service.headline}</strong>
+        <span class="text-link">Read more <ArrowUpRight size={15} /></span>
+      </a>
+    ))}
+  </section>
+
+  <nav class="next-project shell" aria-label="Start a project" data-reveal>
+    <span class="mono-label">Next step</span>
+    <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+  </nav>
+</BaseLayout>

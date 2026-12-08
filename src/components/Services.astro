@@ -1,5 +1,6 @@
 ---
 import { SERVICES } from '../data/site';
+import { CARD_SERVICE } from '../data/services';
 import SectionHeading from './SectionHeading.astro';
 import ServiceArtwork from './ServiceArtwork.astro';
 
@@ -31,12 +32,14 @@ const filters = [
         </div>
         <div class="service-copy">
           <span class="service-index">{service.index} / 09</span>
-          <h3>{service.title}</h3>
+          <h3>{CARD_SERVICE[service.index] ? <a class="service-card-link" href={`/services/${CARD_SERVICE[service.index]}`}>{service.title}</a> : service.title}</h3>
           <p>{service.description}</p>
+          {CARD_SERVICE[service.index] && <a class="text-link service-more" href={`/services/${CARD_SERVICE[service.index]}`} aria-hidden="true" tabindex="-1">How I build it <span>→</span></a>}
         </div>
       </article>
     ))}
   </div>
+  <a class="text-link all-work-link services-all-link" href="/services" data-reveal>See all seven services <span>→</span></a>
 </section>
 
 <script>

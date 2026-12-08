@@ -1,5 +1,7 @@
 ---
 import { SITE } from '../data/site';
+import { SERVICE_PAGES } from '../data/services';
+import '../styles/services.css';
 const year = new Date().getFullYear();
 ---
 
@@ -11,6 +13,10 @@ const year = new Date().getFullYear();
         <span class="brand-copy">{SITE.name}<small>{SITE.location} · {SITE.timezone}</small></span>
       </a>
       <p class="footer-note">Ordinary code in a repo you own, running on a server in your cloud account.</p>
+    </div>
+    <div class="footer-links">
+      <p class="mono-label"><a href="/services">Services</a></p>
+      {SERVICE_PAGES.map((service) => <a href={`/services/${service.slug}`}>{service.name}</a>)}
     </div>
     <div class="footer-links">
       <p class="mono-label">Elsewhere</p>
