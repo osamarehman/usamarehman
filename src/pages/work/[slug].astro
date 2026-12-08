@@ -19,7 +19,7 @@ const currentIndex = allWork.findIndex((item) => item.id === entry.id);
 const next = allWork[(currentIndex + 1) % allWork.length];
 ---
 
-<BaseLayout title={`${data.client} | Usama Rehman`} description={data.summary} image={data.cover?.src}>
+<BaseLayout title={data.seoTitle ?? `${data.client} | Usama Rehman`} description={data.description ?? data.summary} image={data.cover?.src}>
   <article class="case-page">
     <header class="case-hero shell" data-reveal>
       <div class="breadcrumbs"><a href="/work"><ArrowLeft size={13} /> All work</a><span>/</span><span>{String(data.order).padStart(2, '0')}</span></div>
