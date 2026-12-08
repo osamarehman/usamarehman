@@ -1,29 +1,29 @@
 ---
 order: 2
 client: Transformula and Chasing Better 247
-title: Member portals for a coaching business and gym group
-headlineMetric: 42,000 members and 85,000 contracts mirrored from PerfectGym
+title: Coach platform for a coaching business and its gyms
+headlineMetric: In daily use by Transformula's coaches. 42,000 members mirrored
 subtitle: Coaching business and gym group, Perth, Australia. Dec 2025 to present
-type: Member portals and automation
-stack: [PerfectGym, Trainerize, Stripe]
+type: Coach platform and automation
+stack: [Bun, Hono, PostgreSQL, TanStack, Stripe, Trainerize]
 summary: >-
-  I built member portals for a coaching business and its gym group in Perth. They mirror 42,000 members and 85,000 contracts from PerfectGym. The enrollment pipeline created 7,564 training-app accounts on launch day.
-seoTitle: "PerfectGym portals: Transformula and Chasing Better 247 | Usama Rehman"
+  I replaced n8n workflows and spreadsheets with one platform for Transformula and Chasing Better 247 in Perth. Transformula's coaches use it every day. It started as one Upwork contract and continues under a direct agreement.
+seoTitle: "Coach platform replacing n8n: Transformula | Usama Rehman"
 description: >-
-  42,000 members and 85,000 contracts mirrored from PerfectGym into member portals for a Perth coaching business and gym group. 7,564 accounts on launch day.
+  One platform in place of n8n workflows and spreadsheets, used daily by Transformula's coaches. 42,000 members and 85,000 contracts mirrored.
 challenge: >-
-  Member data lived in PerfectGym, coaching lived in Trainerize, payments lived in Stripe, and four n8n workflows held it together.
+  Coaching ran on n8n workflows and spreadsheets. Member data sat in the billing system, programs sat in the training app and payments sat in Stripe.
 architecture: >-
-  Portals that mirror members and contracts from PerfectGym. An enrollment pipeline into the training app. Coded services in place of the four n8n workflows. A deterministic meal-plan engine. Failed-payment automation across Stripe and Trainerize.
+  A Bun, Hono and PostgreSQL API with a TanStack front end. Coaches get a check-in queue, client profiles, meal plans, a content builder and a read-only Trainerize sync. Owners get dashboards and a funnel tracker. Clients get a portal with a food diary. Member portals mirror the billing system, and coded jobs handle check-ins and failed payments across Stripe and the training app.
 outcome: >-
-  7,564 training-app accounts were created on launch day. The coded services have sent 2,047 check-in messages across 508 daily runs with no failures. The meal-plan engine cut mean worst-case macro error from 21.4% to 6.6%. Failed-payment automation resolved 38 of 47 episodes.
+  Transformula's coaches use the platform every day. 7,564 training-app accounts were created at launch, each with a program. Weekly check-ins have sent 2,047 messages across 508 daily job runs with no failures. Failed-payment handling resolved 38 of 47 episodes automatically and rolled out in 8 days.
 metrics:
   - { label: Members mirrored, value: "42,000" }
   - { label: Contracts mirrored, value: "85,000" }
-  - { label: Accounts on launch day, value: "7,564" }
-  - { label: Daily runs, no failures, value: "508" }
-  - { label: Macro error, value: "21.4% to 6.6%" }
-  - { label: Failed payments resolved, value: "38 of 47" }
+  - { label: Accounts at launch, value: "7,564" }
+  - { label: Daily job runs, no failures, value: "508" }
+  - { label: Failed payments resolved, value: 38 of 47 }
+  - { label: Payment handling rolled out in, value: 8 days }
 cover: ../../assets/work/transformula/02-client-portal-weight-demo.jpg
 coverAlt: Transformula client portal weight progress chart with demo data
 coverCaption: Transformula client portal · Demo data
@@ -67,4 +67,4 @@ featured: true
 
 ## Lead management for personal-training gyms
 
-Part of the same engagement, I also built a multi-tenant lead-management SaaS for personal-training gyms. It runs for 4 gyms and has routed 162 leads.
+Part of the same engagement, I also built a lead-management system for personal-training gyms. It runs for 4 gyms and has routed 162 leads.
