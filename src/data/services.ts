@@ -142,6 +142,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: "The one in production books into the [custom CRM](/services/custom-crm) I built for Capitol Improvements. I've also built integrations with Twilio, HubSpot, Google Workspace and LEAP. Tell me which CRM you use and I'll tell you on the first call what it allows.",
       },
       {
+        q: 'Can you set up an AI receptionist for tradies in Australia?',
+        a: 'Yes. I build it the same way: an Australian phone number, your hours in your own time zone, and bookings into your calendar or CRM. I already work Australian hours for clients in Perth, such as [Atrium Homes](/work/atrium-homes) and [Transformula](/work/transformula).',
+      },
+      {
         q: 'Can I try it?',
         a: 'Yes. Call [(240) 820-3353](tel:+12408203353) and talk to it.',
       },
