@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowRight, ArrowUpRight } from '../../components/Icons';
+import { PROCESS } from '../../data/site';
+import { SERVICE_PAGES, STAY_ON, answerHtml, answerText, type ServicePage } from '../../data/services';
+import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return SERVICE_PAGES.map((service, index) => ({ params: { slug: service.slug }, props: { service, index } }));
+}
+
+interface Props { service: ServicePage; index: number }
+const { service, index } = Astro.props;
+const pageUrl = absolute(`/services/${service.slug}`);
+const caseStudy = service.related.find((item) => item.href.startsWith('/work/'));
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: service.name,
+    description: service.description,
+    url: pageUrl,
+    serviceType: service.serviceType,
+    provider: ref(PERSON_ID),
+    isPartOf: ref(WEBSITE_ID),
+    areaServed: [
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'Australia' },
+      { '@type': 'Place', name: 'Europe' },
+    ],
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: service.name, path: `/services/${service.slug}` },
+  ]),
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    url: pageUrl,
+    mainEntity: service.questions.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: answerText(item.a) },
+    })),
+  },
+];
+---
+
+<BaseLayout title={service.title} description={service.description} schema={schema}>
+
+  <article class="service-page">
+    <header class="case-hero shell">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs service-breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li aria-current="page">{service.name}</li>
+        </ol>
+      </nav>
+      <div class="case-hero-grid">
+        <div>
+          <span class="mono-label service-kicker"><span>{String(index + 1).padStart(2, '0')}</span> // service</span>
+          <h1>{service.h1}</h1>
+        </div>
+        <div class="case-intro">
+          <p class="service-answer" set:html={answerHtml(service.answer)} />
+          <div class="case-links">
+            <a class="button button-small" href="/#contact">Start a project <ArrowUpRight size={14} /></a>
+            {caseStudy && <a class="button button-small button-secondary" href={caseStudy.href}>Read the case study <ArrowUpRight size={14} /></a>}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="case-metrics service-proof shell" aria-label="Results from real projects" data-reveal>
+      {service.proof.map((item) => item.href ? (
+        <a href={item.href}><strong>{item.value}</strong><span>{item.label}</span><small>{item.client}</small></a>
+      ) : (
+        <div><strong>{item.value}</strong><span>{item.label}</span><small>{item.client}</small></div>
+      ))}
+    </section>
+
+    <section class="service-fit shell" aria-labelledby="fit-title">
+      <h2 class="visually-hidden" id="fit-title">Who this is for</h2>
+      <div data-reveal>
+        <p class="mono-label"><span>01</span> // who it is for</p>
+        <p>{service.whoFor}</p>
+      </div>
+      <div data-reveal>
+        <p class="mono-label"><span>02</span> // who it is not for</p>
+        <p>{service.whoNotFor}</p>
+      </div>
+    </section>
+
+    <section class="service-process shell" aria-labelledby="process-title">
+      <div class="service-section-head" data-reveal>
+        <p class="mono-label"><span>03</span> // how the build goes</p>
+        <h2 id="process-title">From the workflow to a system I run.</h2>
+      </div>
+      <ol class="process-grid" data-reveal>
+        {PROCESS.map((step) => (
+          <li class="process-step">
+            <span class="process-number">{step.index}</span>
+            <div class="process-line"><span></span></div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="case-body shell service-body">
+      <aside class="case-body-aside" data-reveal>
+        <p class="mono-label">Questions</p>
+        {service.questions.map((item, i) => <span>{String(i + 1).padStart(2, '0')} · {item.q}</span>)}
+        <a href="/#contact">Start a project ↗</a>
+      </aside>
+      <div class="case-sections service-questions">
+        {service.questions.map((item) => (
+          <section data-reveal>
+            <h2>{item.q}</h2>
+            <p set:html={answerHtml(item.a)} />
+          </section>
+        ))}
+        <section data-reveal>
+          <p class="mono-label">after launch</p>
+          <h2>I stay on to run it.</h2>
+          <p>{STAY_ON}</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="service-related shell" aria-labelledby="related-title" data-reveal>
+      <p class="mono-label" id="related-title">Related</p>
+      {service.related.map((item) => (
+        <a class="more-work-row service-related-row" href={item.href}>
+          <strong>{item.label}</strong>
+          <span>{item.note}</span>
+          <ArrowUpRight size={16} />
+        </a>
+      ))}
+      <a class="more-work-row service-related-row" href="/services">
+        <strong>All services</strong>
+        <span>Seven things I build</span>
+        <ArrowUpRight size={16} />
+      </a>
+    </section>
+
+    <nav class="next-project shell" aria-label="Start a project" data-reveal>
+      <span class="mono-label">Next step</span>
+      <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+    </nav>
+  </article>
+</BaseLayout>
