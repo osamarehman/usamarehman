@@ -16,6 +16,7 @@ architecture: >-
   CB+ 2.0 is built natively on Kinora Coach, my own coaching and health-tracking app for personal trainers, coaches and gyms. Members see ChasingBetter's brand, not Kinora's.
 outcome: >-
   CB+ 2.0 is in build. Results will be added here once it is in members' hands. It grows out of the coach platform I built for Transformula and Chasing Better 247.
+outcomeTitle: Where CB+ 2.0 stands.
 kind: portal
 status: In build
 ---

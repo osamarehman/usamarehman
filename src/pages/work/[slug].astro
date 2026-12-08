@@ -101,7 +101,7 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
       <div class="case-sections">
         {data.challenge && <section data-reveal><p class="mono-label">01 // the challenge</p><h2>The workflow needed its own system.</h2><p>{data.challenge}</p></section>}
         {data.architecture && <section data-reveal><p class="mono-label">02 // what I built</p><h2>Architecture follows the actual work.</h2><p>{data.architecture}</p></section>}
-        {data.outcome && <section data-reveal><p class="mono-label">03 // the result</p><h2>What changed in production.</h2><p>{data.outcome}</p></section>}
+        {data.outcome && <section data-reveal><p class="mono-label">03 // the result</p><h2>{data.outcomeTitle ?? 'What changed in production.'}</h2><p>{data.outcome}</p></section>}
         {entry.body?.trim() && <div class="case-prose" data-reveal><Content /></div>}
       </div>
     </div>
