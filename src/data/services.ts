@@ -59,7 +59,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: 'Custom CRM',
     short: 'A CRM shaped to the steps your team actually does, with your old data moved across.',
     headline: '2,479 contacts and 2,704 jobs moved from LEAP with 0 errors',
-    title: 'Custom CRM for roofing companies and contractors | Usama Rehman',
+    title: 'Custom roofing CRM, built for your company | Usama Rehman',
     description: 'A CRM built around the steps your team does, with your old data moved across. 2,479 contacts and 2,704 jobs moved from LEAP with 0 errors.',
     h1: 'Custom CRM for roofing companies and contractors',
     serviceType: 'Custom CRM development',
@@ -115,7 +115,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     headline: 'Call the demo at (240) 820-3353',
     title: 'AI receptionist and phone agent for roofing companies | Usama Rehman',
     description: 'An AI phone agent that checks each rep\'s live calendar and books into your CRM. Built on VAPI for a roofing company. Call the demo: (240) 820-3353.',
-    h1: 'AI phone agent that books appointments into your CRM',
+    h1: 'AI receptionist for roofing companies and contractors',
     serviceType: 'AI phone agent development',
     answer:
       "I build AI phone agents that answer the call, check each sales rep's live calendar and book the appointment into your CRM. The one I built for Capitol Improvements, a roofing and exteriors company in Maryland, runs on VAPI. You can call the demo at [(240) 820-3353](tel:+12408203353).",
