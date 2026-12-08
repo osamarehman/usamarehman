@@ -8,6 +8,9 @@ type: Member portals and automation
 stack: [PerfectGym, Trainerize, Stripe]
 summary: >-
   I built member portals for a coaching business and its gym group in Perth. They mirror 42,000 members and 85,000 contracts from PerfectGym. The enrollment pipeline created 7,564 training-app accounts on launch day.
+seoTitle: "PerfectGym portals: Transformula and Chasing Better 247 | Usama Rehman"
+description: >-
+  42,000 members and 85,000 contracts mirrored from PerfectGym into member portals for a Perth coaching business and gym group. 7,564 accounts on launch day.
 challenge: >-
   Member data lived in PerfectGym, coaching lived in Trainerize, payments lived in Stripe, and four n8n workflows held it together.
 architecture: >-
