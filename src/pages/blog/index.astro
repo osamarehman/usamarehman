@@ -27,14 +27,10 @@ const schema = [
 ];
 ---
 
-<BaseLayout title="Notes on custom CRMs, AI agents and coded automations | Usama Rehman" description="Plain write-ups from systems I build and run for clients: custom CRMs, AI phone agents, coded automations and servers the client owns." schema={schema}>
-  <Fragment slot="head">
-    {posts.length === 0 && <meta name="robots" content="noindex, follow" />}
-  </Fragment>
-
+<BaseLayout title="Notes on custom CRMs, AI agents and coded automations | Usama Rehman" description="Plain write-ups from systems I build and run for clients: custom CRMs, AI phone agents, coded automations and servers the client owns." schema={schema} noindex={posts.length === 0}>
   <header class="page-hero shell" data-reveal>
     <p class="mono-label">Notes // from production</p>
-    <h1>What I learn running<br /><em>client systems.</em></h1>
+    <h1>What I learn running <br /><em>client systems.</em></h1>
     <p>How the builds work, what broke, and what it cost. Written for the owner first and the developer second. New posts come out weekly. <a class="blog-rss" href="/rss.xml">RSS feed</a></p>
   </header>
 

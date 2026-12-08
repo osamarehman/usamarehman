@@ -1,6 +1,9 @@
 ---
 order: 2
 client: Transformula and Chasing Better 247
+organizations:
+  - Transformula
+  - Chasing Better 247
 title: Member portals for a coaching business and gym group
 headlineMetric: 42,000 members and 85,000 contracts mirrored from PerfectGym
 subtitle: Coaching business and gym group, Perth, Australia. Dec 2025 to present
