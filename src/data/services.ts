@@ -78,7 +78,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'What does a custom roofing CRM include?',
-        a: 'It includes what your team uses. For Capitol Improvements that meant Flask, React and PostgreSQL, trade estimating, an in-home sales deck and e-signature. An [AI phone agent](/services/ai-phone-agent) and a website chatbot book into it, a neighbor postcard system has taken 1,814 orders for 611 houses, and an MCP server lets AI agents work with it.',
+        a: 'It includes what your team uses. For Capitol Improvements that meant Flask, React and PostgreSQL, trade estimating, an in-home sales deck and e-signature. An [AI phone agent](/services/ai-phone-agent) and a website chatbot book into it, a neighbor postcard system has taken 1,814 orders for 611 houses, and an MCP server lets AI agents work with it. Instant quotes on your website can be priced from your own system too, as in the [heat pump configurator](/work/climartis) I built for Soleco in Switzerland.',
       },
       {
         q: 'Can you move our data out of LEAP or another CRM?',
@@ -236,7 +236,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'Convert an Excel or Google Sheets file to a web app',
-        a: "Send me the file. It shows me how the business runs today, and I build a web app that does the same job on your own server, with its own sign-in. For Atrium Homes the starting point was one Excel workbook, and the working demo was ready the same day.",
+        a: "Send me the file. It shows me how the business runs today, and I build a web app that does the same job on your own server, with its own sign-in. For Atrium Homes the starting point was one Excel workbook, and the working demo was ready the same day. A sheet can also stay the place you edit: Soleco's quote tool ran its copy and battery prices from a Google Sheet, with no developer needed. See the [heat pump configurator](/work/climartis).",
       },
       {
         q: 'When has a spreadsheet stopped being enough?',
@@ -435,6 +435,7 @@ export const WORK_SERVICES: Record<string, string[]> = {
   'runova-crm': ['custom-crm'],
   transformula: ['member-portals', 'replace-n8n-with-code'],
   'atrium-homes': ['spreadsheet-to-app'],
+  climartis: ['spreadsheet-to-app', 'custom-crm'],
   lunomotion: ['replace-n8n-with-code', 'migrations'],
 };
 

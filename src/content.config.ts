@@ -16,6 +16,12 @@ const work = defineCollection({
       type: z.string(),
       stack: z.array(z.string()).default([]),
       summary: z.string(),
+      // Direct answer shown under the H1 in place of the summary. Lets the summary stay short for the home cards.
+      answer: z.string().optional(),
+      // Overrides Article.about in the JSON-LD, e.g. a SoftwareApplication node.
+      about: z.record(z.string(), z.unknown()).optional(),
+      // Article.mentions in the JSON-LD, e.g. the client Organization with its parent group.
+      mentions: z.record(z.string(), z.unknown()).optional(),
       // Page <title>. Lead with what was built, then the client. Falls back to "Client | Usama Rehman".
       seoTitle: z.string().optional(),
       // Meta description. Main number first, under about 155 characters. Falls back to summary.
