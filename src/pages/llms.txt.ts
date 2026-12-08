@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
+import { SERVICE_PAGES } from '../data/services';
 
 // /llms.txt (https://llmstxt.org): the entity facts and the page list in one plain file for AI crawlers.
 // Built from the same content collection as /work, so a new or renamed case study shows up here on the next build.
@@ -26,6 +27,11 @@ Facts:
 - Builds in ordinary code in a repo the client owns. No n8n, Zapier or Make in new builds. Typical hosting is one server in the client's own cloud account, about $25 a month, with encrypted backups and a runbook.
 - Works US and Australian business hours.
 - To start a project: send the workflow that costs the most hours through the contact form at ${SITE.url}/#contact or email ${SITE.email}.
+
+## Services
+
+- [All services](${url('/services')}): every service, one page each.
+${SERVICE_PAGES.map((page) => `- [${page.name}](${url(`/services/${page.slug}`)}): ${oneLine(page.short)}`).join('\n')}
 
 ## Case studies
 
