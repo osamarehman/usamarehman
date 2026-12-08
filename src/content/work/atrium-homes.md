@@ -1,6 +1,10 @@
 ---
 order: 4
 client: Atrium Homes
+challengeTitle: "What was wrong with the Excel tracker?"
+architectureTitle: "A job tracker with 24 stages and 74 steps, on the client's server"
+outcomeTitle: "Live within four weeks"
+galleryTitle: "Inside the Atrium Homes job tracker"
 title: Job tracker for a home builder, live in four weeks
 headlineMetric: From an Excel tracker to a live system in four weeks
 subtitle: Home builder, Perth, Australia. Sep 2026 to present

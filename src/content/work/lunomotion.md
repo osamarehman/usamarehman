@@ -1,6 +1,9 @@
 ---
 order: 5
 client: LunoMotion
+challengeTitle: "Why did the agency's clients outgrow no-code?"
+architectureTitle: "What I built for the agency's clients"
+outcomeTitle: "21,697 companies covered, 0 mismatches in 2,382 data points"
 title: One automation that turned into nine statements of work
 headlineMetric: Hired for one automation, re-engaged under 8 more statements of work
 subtitle: Automation agency. Dec 2025 to Jun 2026

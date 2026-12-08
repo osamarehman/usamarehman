@@ -1,6 +1,10 @@
 ---
 order: 2
 client: Transformula and Chasing Better 247
+challengeTitle: "Why did coaching outgrow n8n and spreadsheets?"
+architectureTitle: "What the coach platform gives coaches, owners and clients"
+outcomeTitle: "2,047 check-in messages sent, 38 of 47 failed payments resolved automatically"
+galleryTitle: "Inside the coach platform"
 organizations:
   - Transformula
   - Chasing Better 247

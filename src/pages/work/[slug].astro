@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceArtwork from '../../components/ServiceArtwork.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from '../../components/Icons';
 import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
-import { SERVICE_PAGES, WORK_SERVICES } from '../../data/services';
+import { RELATED_WORK, SERVICE_PAGES, WORK_SERVICES } from '../../data/services';
 
 export async function getStaticPaths() {
   const work = await getCollection('work', ({ data }) => !data.draft);
@@ -18,7 +18,9 @@ const { data } = entry;
 const { Content } = await render(entry);
 const allWork = (await getCollection('work', ({ data: item }) => !item.draft)).sort((a, b) => a.data.order - b.data.order);
 const currentIndex = allWork.findIndex((item) => item.id === entry.id);
-const next = allWork[(currentIndex + 1) % allWork.length];
+const related = allWork.find((item) => item.id === RELATED_WORK[entry.id]);
+let next = allWork[(currentIndex + 1) % allWork.length];
+if (related && next.id === related.id) next = allWork[(currentIndex + 2) % allWork.length];
 
 const pageUrl = absolute(`/work/${entry.id}`);
 const schema = [
@@ -56,7 +58,13 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
 <BaseLayout title={data.seoTitle ?? `${data.client} | Usama Rehman`} description={data.description ?? data.summary} image={data.cover?.src} type="article" schema={schema}>
   <article class="case-page">
     <header class="case-hero shell" data-reveal>
-      <div class="breadcrumbs"><a href="/work"><ArrowLeft size={13} /> All work</a><span>/</span><span>{String(data.order).padStart(2, '0')}</span></div>
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs service-breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work">Work</a></li>
+          <li aria-current="page">{data.client}</li>
+        </ol>
+      </nav>
       <div class="case-hero-grid">
         <div>
           <p class="mono-label">{data.category === 'product' ? 'My own product' : 'Client work'} // {data.type}</p>
@@ -100,8 +108,8 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
         <a href="/#contact">Discuss a similar workflow ↗</a>
       </aside>
       <div class="case-sections">
-        {data.challenge && <section data-reveal><p class="mono-label">01 // the challenge</p><h2>The workflow needed its own system.</h2><p>{data.challenge}</p></section>}
-        {data.architecture && <section data-reveal><p class="mono-label">02 // what I built</p><h2>Architecture follows the actual work.</h2><p>{data.architecture}</p></section>}
+        {data.challenge && <section data-reveal><p class="mono-label">01 // the challenge</p><h2>{data.challengeTitle ?? 'The workflow needed its own system.'}</h2><p>{data.challenge}</p></section>}
+        {data.architecture && <section data-reveal><p class="mono-label">02 // what I built</p><h2>{data.architectureTitle ?? 'Architecture follows the actual work.'}</h2><p>{data.architecture}</p></section>}
         {data.outcome && <section data-reveal><p class="mono-label">03 // the result</p><h2>{data.outcomeTitle ?? 'What changed in production.'}</h2><p>{data.outcome}</p></section>}
         {entry.body?.trim() && <div class="case-prose" data-reveal><Content /></div>}
       </div>
@@ -109,7 +117,7 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
 
     {data.gallery.length > 0 && (
       <section class="case-gallery shell" id="gallery" aria-labelledby="gallery-title" data-gallery>
-        <div class="case-gallery-heading" data-reveal><p class="mono-label">04 // project views</p><h2 id="gallery-title">Inside the system.</h2><p>Select any image to inspect it. Use the arrow keys to move through the gallery.</p></div>
+        <div class="case-gallery-heading" data-reveal><p class="mono-label">04 // project views</p><h2 id="gallery-title">{data.galleryTitle ?? 'Inside the system.'}</h2><p>Select any image to inspect it. Use the arrow keys to move through the gallery.</p></div>
         <div class="gallery-grid" data-reveal>
           {data.gallery.map((item, index) => (
             <figure class:list={['gallery-item', { portrait: item.image.height > item.image.width }]}>
@@ -140,6 +148,17 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
             <ArrowUpRight size={16} />
           </a>
         ))}
+      </section>
+    )}
+
+    {related && (
+      <section class="more-work shell case-services" aria-labelledby="case-related-title" data-reveal>
+        <p class="mono-label" id="case-related-title">Related project</p>
+        <a class="more-work-row case-service-row" href={`/work/${related.id}`}>
+          <strong>{related.data.client}</strong>
+          <span>{related.data.title}</span>
+          <ArrowUpRight size={16} />
+        </a>
       </section>
     )}
 

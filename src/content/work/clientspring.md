@@ -1,6 +1,7 @@
 ---
 order: 8
 client: ClientSpring
+galleryTitle: "Inside the ClientSpring app"
 title: A Claude app that turns one interview into a full sales system
 headlineMetric: 600+ automated tests
 subtitle: Dec 2025 to Oct 2026

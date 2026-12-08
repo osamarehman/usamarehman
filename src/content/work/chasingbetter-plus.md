@@ -1,6 +1,8 @@
 ---
 order: 3
 client: ChasingBetter
+challengeTitle: "What did ChasingBetter ask for?"
+architectureTitle: "How CB+ 2.0 runs on Kinora Coach"
 title: CB+ 2.0, the member app for ChasingBetter's gyms
 headlineMetric: In build, natively on Kinora Coach, my own coaching app
 subtitle: Gym group, Perth, Australia. In build

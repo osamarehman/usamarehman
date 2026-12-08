@@ -1,6 +1,9 @@
 ---
 order: 1
 client: Capitol Improvements
+challengeTitle: "Why did a roofing company leave LEAP?"
+architectureTitle: "What the custom CRM does"
+outcomeTitle: "What the migration moved: 2,479 contacts, 2,704 jobs, 0 errors"
 title: A roofing company's CRM, built from scratch
 headlineMetric: 2,479 contacts and 2,704 jobs moved from LEAP with 0 errors
 subtitle: Roofing and exteriors, Maryland, US. Jul 2023 to Sep 2026

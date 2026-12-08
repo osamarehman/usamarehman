@@ -34,7 +34,11 @@ const work = defineCollection({
       architecture: z.string().optional(),
       outcome: z.string().optional(),
       // Heading of section 03. Set it while a project is still in build, so the heading matches the text.
+      // Specific H2s per case (fix 6). The page falls back to the generic heading when one is missing.
+      challengeTitle: z.string().optional(),
+      architectureTitle: z.string().optional(),
       outcomeTitle: z.string().optional(),
+      galleryTitle: z.string().optional(),
       metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
