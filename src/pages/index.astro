@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { professionalServiceNode } from '../lib/schema';
 import IntroPreloader from '../components/IntroPreloader.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -43,7 +44,7 @@ const featured: WorkItem[] = await Promise.all(work.filter((entry) => entry.data
 const runova = work.find((entry) => entry.id === 'runova-crm');
 ---
 
-<BaseLayout title="Custom CRMs, AI phone agents and coded automations | Usama Rehman">
+<BaseLayout title="Custom CRMs, AI phone agents and coded automations | Usama Rehman" schema={[professionalServiceNode]}>
   <IntroPreloader />
   <Hero />
 

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '../../components/Icons';
 import { SITE } from '../../data/site';
 import { getPosts, readingMinutes, formatDate } from '../../lib/blog';
+import { breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -25,37 +26,35 @@ const related = data.related
 const posts = await getPosts();
 const index = posts.findIndex((item) => item.id === post.id);
 const older = posts[index + 1];
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: data.title,
+    description: data.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: data.pubDate.toISOString(),
+    dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+    keywords: data.tags.join(', ') || undefined,
+    author: ref(PERSON_ID),
+    publisher: ref(PERSON_ID),
+    isPartOf: ref(WEBSITE_ID),
+    inLanguage: 'en',
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Notes', path: '/blog' },
+    { name: data.title, path: `/blog/${post.id}` },
+  ]),
+];
 ---
 
-<BaseLayout title={`${data.title} | Usama Rehman`} description={data.description} type="article">
+<BaseLayout title={`${data.title} | Usama Rehman`} description={data.description} type="article" schema={schema}>
   <Fragment slot="head">
     <meta property="article:published_time" content={data.pubDate.toISOString()} />
     {data.updatedDate && <meta property="article:modified_time" content={data.updatedDate.toISOString()} />}
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BlogPosting',
-          headline: data.title,
-          description: data.description,
-          url,
-          mainEntityOfPage: url,
-          datePublished: data.pubDate.toISOString(),
-          dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
-          keywords: data.tags.join(', ') || undefined,
-          author: { '@type': 'Person', name: SITE.name, url: SITE.url },
-          publisher: { '@type': 'Person', name: SITE.name, url: SITE.url },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-            { '@type': 'ListItem', position: 2, name: 'Notes', item: new URL('/blog', SITE.url).toString() },
-            { '@type': 'ListItem', position: 3, name: data.title, item: url },
-          ],
-        },
-      ],
-    })} />
   </Fragment>
 
   <article class="case-page blog-post">

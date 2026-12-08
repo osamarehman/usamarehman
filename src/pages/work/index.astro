@@ -4,12 +4,35 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceArtwork from '../../components/ServiceArtwork.astro';
 import { ArrowUpRight } from '../../components/Icons';
+import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const pageUrl = absolute('/work');
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: 'Case studies: custom CRMs, member portals, AI agents',
+    isPartOf: ref(WEBSITE_ID),
+    about: ref(PERSON_ID),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: work.length,
+      itemListElement: work.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: `${entry.data.client}: ${entry.data.title}`,
+        url: absolute(`/work/${entry.id}`),
+      })),
+    },
+  },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
+];
 const artFor = (kind: string) => kind === 'migration' ? 'migration' : kind === 'pipeline' ? 'workflow' : kind === 'configurator' ? 'phone' : kind === 'portal' ? 'portal' : kind === 'product' ? 'crm' : 'sheet';
 ---
 
-<BaseLayout title="Case studies: custom CRMs, member portals, AI agents | Usama Rehman" description="Custom CRMs, member portals, AI agents, coded automations and internal tools built and operated by Usama Rehman.">
+<BaseLayout title="Case studies: custom CRMs, member portals, AI agents | Usama Rehman" description="Custom CRMs, member portals, AI agents, coded automations and internal tools built and operated by Usama Rehman." schema={schema}>
   <header class="page-hero shell" data-reveal>
     <p class="mono-label">Index // selected work</p>
     <h1>Systems built around<br /><em>the work itself.</em></h1>
