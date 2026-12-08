@@ -50,3 +50,15 @@ const { cover } = Astro.props;
     ))}
   </div>
 </section>
+
+<style>
+  /* Three product cards since ShipDeck became Runova. */
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1180px) {
+    .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .products-grid > :global(.product-card:first-child) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
