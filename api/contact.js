@@ -1,11 +1,11 @@
-// Vercel Function: receives the "Start a project" form and emails it to Usama through Resend.
+// Vercel Function: receives the "Start a project" form and emails it to Usama through Emailit.
 // Env vars (set in Vercel → Project → Settings → Environment Variables):
-//   RESEND_API_KEY  required
-//   CONTACT_TO      optional, defaults to the address on the site
-//   CONTACT_FROM    optional, defaults to Resend's test sender (only delivers to the Resend account owner)
+//   EMAILIT_API_KEY  required (a "sending" key is enough)
+//   CONTACT_FROM     optional, defaults to hello@usamarehman.dev. Must be on a domain verified in Emailit.
+//   CONTACT_TO       optional, defaults to the address on the site
 
 const DEFAULT_TO = 'osamarehmanmughal@gmail.com';
-const DEFAULT_FROM = 'usamarehman.dev <onboarding@resend.dev>';
+const DEFAULT_FROM = 'usamarehman.dev <hello@usamarehman.dev>';
 const LIMITS = { name: 120, email: 200, workflow: 5000, tools: 500 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -43,12 +43,12 @@ export async function POST(request) {
     return done(400, { ok: false, error: 'Please fill in the workflow, your name and a valid email.' });
   }
 
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.EMAILIT_API_KEY;
   if (!key) return done(503, { ok: false, error: 'The form is not configured yet.' });
 
   const text = `The workflow costing them the most hours:\n${workflow}\n\nTools involved:\n${tools}\n\nFrom:\n${name}\n${email}\n\nSent from the form on usamarehman.dev. Reply to this email to answer ${name}.`;
 
-  const res = await fetch('https://api.resend.com/emails', {
+  const res = await fetch('https://api.emailit.com/v2/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -57,6 +57,7 @@ export async function POST(request) {
       reply_to: email,
       subject: `Project enquiry from ${name}`,
       text,
+      tracking: false,
     }),
   }).catch(() => null);
 
