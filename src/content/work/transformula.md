@@ -1,6 +1,9 @@
 ---
 order: 2
 client: Transformula and Chasing Better 247
+organizations:
+  - Transformula
+  - Chasing Better 247
 title: Coach platform for a coaching business and its gyms
 headlineMetric: In daily use by Transformula's coaches. 42,000 members mirrored
 subtitle: Coaching business and gym group, Perth, Australia. Dec 2025 to present

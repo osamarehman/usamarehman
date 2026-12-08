@@ -38,7 +38,9 @@ const schema = [
     inLanguage: 'en',
     about: data.category === 'product'
       ? { '@type': 'SoftwareApplication', name: data.client, applicationCategory: 'BusinessApplication' }
-      : { '@type': 'Organization', name: data.client },
+      : data.organizations && data.organizations.length > 1
+        ? data.organizations.map((name) => ({ '@type': 'Organization', name }))
+        : { '@type': 'Organization', name: data.organizations?.[0] ?? data.client },
     keywords: [data.type, ...data.stack].join(', '),
   },
   breadcrumbs([
