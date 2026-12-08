@@ -25,6 +25,9 @@ metrics:
   - { label: Engagements, value: "65" }
   - { label: Data points checked, value: "2,382, 0 mismatches" }
   - { label: n8n workflows replaced, value: "11" }
+cover: ../../assets/work/lunomotion/00-cover-diagram.png
+coverAlt: "Diagram of the deal-sourcing pipeline: an acquisition mandate turned into searches across 4 data vendors, deduplicated and scored 1 to 10, 21,697 companies held"
+coverCaption: Pipeline diagram · Project figures
 kind: pipeline
 featured: true
 ---
