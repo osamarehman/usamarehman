@@ -1,6 +1,7 @@
 ---
 order: 7
 client: Soleco, a Climartis Group company
+galleryTitle: "Inside the Soleco quote configurator"
 title: A heat pump quote configurator that prices a full installation from an address
 headlineMetric: Address in, live CHF price out
 subtitle: Switzerland. Dec 2024 to Jun 2026

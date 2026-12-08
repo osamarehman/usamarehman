@@ -1,6 +1,10 @@
 ---
 order: 6
 client: Runova CRM
+challengeTitle: "What does a home-improvement CRM need to cover?"
+architectureTitle: "What Runova CRM includes"
+outcomeTitle: "Where Runova CRM stands"
+galleryTitle: "Inside the Runova CRM demo"
 title: My own CRM product for home-improvement contractors
 headlineMetric: Lead to production in one system, with an AI Coworker built in
 subtitle: My own product, in active development. Public demo with demo data

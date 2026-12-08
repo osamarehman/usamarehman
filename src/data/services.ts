@@ -437,6 +437,19 @@ export const WORK_SERVICES: Record<string, string[]> = {
   'atrium-homes': ['spreadsheet-to-app'],
   climartis: ['spreadsheet-to-app', 'custom-crm'],
   lunomotion: ['replace-n8n-with-code', 'migrations'],
+  'chasingbetter-plus': ['member-portals'],
+};
+
+// One related case per case study, same industry or same kind of build (fix 16).
+export const RELATED_WORK: Record<string, string> = {
+  'capitol-improvements': 'runova-crm',
+  'runova-crm': 'capitol-improvements',
+  'atrium-homes': 'capitol-improvements',
+  transformula: 'chasingbetter-plus',
+  'chasingbetter-plus': 'transformula',
+  lunomotion: 'transformula',
+  climartis: 'atrium-homes',
+  clientspring: 'lunomotion',
 };
 
 /** Home service card index -> service page slug. */
