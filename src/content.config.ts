@@ -8,6 +8,8 @@ const work = defineCollection({
     z.object({
       order: z.number(),
       client: z.string(),
+      // Structured-data 'about' when one case study covers several businesses. Defaults to [client].
+      organizations: z.array(z.string()).optional(),
       title: z.string(),
       headlineMetric: z.string(),
       subtitle: z.string(),

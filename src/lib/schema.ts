@@ -28,7 +28,7 @@ export const personNode = {
   image: absolute('/profile.png'),
   jobTitle: SITE.role,
   description: 'Independent systems and AI engineer. Builds custom CRMs, AI phone agents and coded automations, runs them on a server the client owns, and stays on to run them.',
-  email: `mailto:${SITE.email}`,
+  email: SITE.email,
   address,
   knowsAbout: [
     'Custom CRM development',
