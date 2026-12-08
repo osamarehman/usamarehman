@@ -36,11 +36,12 @@ const schema = [
     publisher: ref(PERSON_ID),
     isPartOf: ref(WEBSITE_ID),
     inLanguage: 'en',
-    about: data.category === 'product'
+    about: data.about ?? (data.category === 'product'
       ? { '@type': 'SoftwareApplication', name: data.client, applicationCategory: 'BusinessApplication' }
       : data.organizations && data.organizations.length > 1
         ? data.organizations.map((name) => ({ '@type': 'Organization', name }))
-        : { '@type': 'Organization', name: data.organizations?.[0] ?? data.client },
+        : { '@type': 'Organization', name: data.organizations?.[0] ?? data.client }),
+    ...(data.mentions ? { mentions: data.mentions } : {}),
     keywords: [data.type, ...data.stack].join(', '),
   },
   breadcrumbs([
@@ -63,7 +64,7 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
           <p class="case-headline">{data.headlineMetric}</p>
         </div>
         <div class="case-intro">
-          <p>{data.summary}</p>
+          <p>{data.answer ?? data.summary}</p>
           <div class="case-links">
             {data.links.map((link) => <a class="button button-small" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<ArrowUpRight size={14} /></a>)}
           </div>

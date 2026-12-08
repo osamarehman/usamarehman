@@ -39,7 +39,8 @@ const schema = [
     '@type': 'FAQPage',
     '@id': `${pageUrl}#faq`,
     url: pageUrl,
-    mainEntity: service.questions.map((item) => ({
+    // Only real questions go into FAQPage. Keyword H2s such as "An n8n alternative: ..." stay visible on the page.
+    mainEntity: service.questions.filter((item) => item.q.trim().endsWith('?')).map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: answerText(item.a) },
