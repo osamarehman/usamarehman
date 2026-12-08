@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 client: LunoMotion
 title: One automation that turned into nine statements of work
 headlineMetric: Hired for one automation, re-engaged under 8 more statements of work

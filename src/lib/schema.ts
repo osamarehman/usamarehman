@@ -75,3 +75,28 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
     item: absolute(item.path),
   })),
 });
+
+// Usama's own products, linked to him as creator. Listed on the home page next to the products section.
+export const productNodes = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': 'https://runova.dev/#app',
+    name: 'Runova',
+    url: 'https://runova.dev',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web, iOS, Android',
+    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.',
+    creator: ref(PERSON_ID),
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': 'https://crm.runova.dev/#app',
+    name: 'Runova CRM',
+    url: 'https://crm.runova.dev',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: 'A CRM for home-improvement contractors: lead, sales, sold and production pipelines, estimates for 6 trades and an AI Coworker. In active development, public demo with demo data.',
+    creator: ref(PERSON_ID),
+    subjectOf: { '@id': absolute('/work/runova-crm') },
+  },
+];

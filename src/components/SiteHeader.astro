@@ -5,7 +5,7 @@ import { getPosts } from '../lib/blog';
 const hasPosts = (await getPosts()).length > 0;
 const links = [
   { label: 'Work', href: '/#work' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Products', href: '/#products' },
   { label: 'About', href: '/#about' },
   // The Notes link appears once the first post is published.

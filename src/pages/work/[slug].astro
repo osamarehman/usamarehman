@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceArtwork from '../../components/ServiceArtwork.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from '../../components/Icons';
 import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
+import { SERVICE_PAGES, WORK_SERVICES } from '../../data/services';
 
 export async function getStaticPaths() {
   const work = await getCollection('work', ({ data }) => !data.draft);
@@ -48,6 +49,7 @@ const schema = [
     { name: data.client, path: `/work/${entry.id}` },
   ]),
 ];
+const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.find((service) => service.slug === slug)!).filter(Boolean);
 ---
 
 <BaseLayout title={data.seoTitle ?? `${data.client} | Usama Rehman`} description={data.description ?? data.summary} image={data.cover?.src} type="article" schema={schema}>
@@ -124,6 +126,19 @@ const schema = [
           <figure><img data-lightbox-image alt="" /><figcaption data-lightbox-caption></figcaption></figure>
           <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Next image"><ArrowRight size={20} /></button>
         </dialog>
+      </section>
+    )}
+
+    {services.length > 0 && (
+      <section class="more-work shell case-services" aria-labelledby="case-services-title" data-reveal>
+        <p class="mono-label" id="case-services-title">Services behind this project</p>
+        {services.map((service) => (
+          <a class="more-work-row case-service-row" href={`/services/${service.slug}`}>
+            <strong>{service.name}</strong>
+            <span>{service.short}</span>
+            <ArrowUpRight size={16} />
+          </a>
+        ))}
       </section>
     )}
 

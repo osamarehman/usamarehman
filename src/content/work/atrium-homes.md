@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 client: Atrium Homes
 title: Job tracker for a home builder, live in four weeks
 headlineMetric: From an Excel tracker to a live system in four weeks
