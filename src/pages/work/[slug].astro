@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceArtwork from '../../components/ServiceArtwork.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from '../../components/Icons';
+import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const work = await getCollection('work', ({ data }) => !data.draft);
@@ -17,9 +18,37 @@ const { Content } = await render(entry);
 const allWork = (await getCollection('work', ({ data: item }) => !item.draft)).sort((a, b) => a.data.order - b.data.order);
 const currentIndex = allWork.findIndex((item) => item.id === entry.id);
 const next = allWork[(currentIndex + 1) % allWork.length];
+
+const pageUrl = absolute(`/work/${entry.id}`);
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: data.title,
+    description: data.description ?? data.summary,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: absolute(data.cover?.src ?? '/profile.png'),
+    datePublished: data.published.toISOString(),
+    dateModified: data.updated.toISOString(),
+    author: ref(PERSON_ID),
+    publisher: ref(PERSON_ID),
+    isPartOf: ref(WEBSITE_ID),
+    inLanguage: 'en',
+    about: data.category === 'product'
+      ? { '@type': 'SoftwareApplication', name: data.client, applicationCategory: 'BusinessApplication' }
+      : { '@type': 'Organization', name: data.client },
+    keywords: [data.type, ...data.stack].join(', '),
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work' },
+    { name: data.client, path: `/work/${entry.id}` },
+  ]),
+];
 ---
 
-<BaseLayout title={data.seoTitle ?? `${data.client} | Usama Rehman`} description={data.description ?? data.summary} image={data.cover?.src}>
+<BaseLayout title={data.seoTitle ?? `${data.client} | Usama Rehman`} description={data.description ?? data.summary} image={data.cover?.src} type="article" schema={schema}>
   <article class="case-page">
     <header class="case-hero shell" data-reveal>
       <div class="breadcrumbs"><a href="/work"><ArrowLeft size={13} /> All work</a><span>/</span><span>{String(data.order).padStart(2, '0')}</span></div>
