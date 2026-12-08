@@ -59,7 +59,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: 'Custom CRM',
     short: 'A CRM shaped to the steps your team actually does, with your old data moved across.',
     headline: '2,479 contacts and 2,704 jobs moved from LEAP with 0 errors',
-    title: 'Custom CRM for roofing companies and contractors | Usama Rehman',
+    title: 'Custom roofing CRM, built for your company | Usama Rehman',
     description: 'A CRM built around the steps your team does, with your old data moved across. 2,479 contacts and 2,704 jobs moved from LEAP with 0 errors.',
     h1: 'Custom CRM for roofing companies and contractors',
     serviceType: 'Custom CRM development',
@@ -77,7 +77,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     whoNotFor: NOT_FOR_LINE,
     questions: [
       {
-        q: 'What does a custom CRM include?',
+        q: 'What does a custom roofing CRM include?',
         a: 'It includes what your team uses. For Capitol Improvements that meant Flask, React and PostgreSQL, trade estimating, an in-home sales deck and e-signature. An [AI phone agent](/services/ai-phone-agent) and a website chatbot book into it, a neighbor postcard system has taken 1,814 orders for 611 houses, and an MCP server lets AI agents work with it.',
       },
       {
@@ -85,7 +85,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'Yes. I moved 2,479 contacts and 2,704 jobs out of LEAP with 0 errors. While both systems ran, a sync pulled new LEAP records into the new CRM every 15 minutes. Here is [how I run migrations](/services/migrations).',
       },
       {
-        q: 'When is a custom CRM the wrong choice?',
+        q: 'When is custom CRM development the wrong choice?',
         a: "When a cheap off-the-shelf tool already does the job. Then buy the tool, and I'll tell you that on the first call. If you run a home-improvement business, look at [Runova CRM](/work/runova-crm) too. It's my own CRM product, with lead, sales, sold and production pipelines, a 7-step appointment workflow, estimators for 6 trades and an AI Coworker, in active development with a public demo at crm.runova.dev.",
       },
       {
@@ -115,7 +115,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     headline: 'Call the demo at (240) 820-3353',
     title: 'AI receptionist and phone agent for roofing companies | Usama Rehman',
     description: 'An AI phone agent that checks each rep\'s live calendar and books into your CRM. Built on VAPI for a roofing company. Call the demo: (240) 820-3353.',
-    h1: 'AI phone agent that books appointments into your CRM',
+    h1: 'AI receptionist for roofing companies and contractors',
     serviceType: 'AI phone agent development',
     answer:
       "I build AI phone agents that answer the call, check each sales rep's live calendar and book the appointment into your CRM. The one I built for Capitol Improvements, a roofing and exteriors company in Maryland, runs on VAPI. You can call the demo at [(240) 820-3353](tel:+12408203353).",
@@ -235,6 +235,10 @@ export const SERVICE_PAGES: ServicePage[] = [
     whoNotFor: NOT_FOR_LINE,
     questions: [
       {
+        q: 'Convert an Excel or Google Sheets file to a web app',
+        a: "Send me the file. It shows me how the business runs today, and I build a web app that does the same job on your own server, with its own sign-in. For Atrium Homes the starting point was one Excel workbook, and the working demo was ready the same day.",
+      },
+      {
         q: 'When has a spreadsheet stopped being enough?',
         a: 'When the business depends on it and nobody can check it. Atrium Homes ran every job through one Excel workbook. It had 10 defects nobody had spotted, and it could not show who was allowed to see what.',
       },
@@ -289,6 +293,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: 'When should you replace n8n with code?',
         a: "When the workflows hold the business together. Transformula had member data in PerfectGym, coaching in Trainerize, payments in Stripe and four n8n workflows between them. LunoMotion's clients had outgrown their no-code workflows and needed real applications behind them.",
+      },
+      {
+        q: 'An n8n alternative: your workflows as code',
+        a: 'Moving to another no-code tool keeps the same weak points. I rebuild each workflow as a coded service in a repo you own, with tests on every change, running on your own server. For LunoMotion, 11 n8n workflows became one application.',
       },
       {
         q: 'When should you keep n8n?',
