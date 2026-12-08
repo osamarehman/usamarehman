@@ -27,6 +27,9 @@ metrics:
   - { label: Postcard orders, value: "1,814 for 611 houses" }
   - { label: Changes shipped, value: "300+" }
   - { label: Automated tests, value: "4,100+" }
+cover: ../../assets/work/capitol/00-cover-diagram.png
+coverAlt: "Diagram of the LEAP migration: 2,479 contacts and 2,704 jobs moved into a custom CRM with 0 errors, new records pulled every 15 minutes"
+coverCaption: Migration diagram · Project figures
 kind: migration
 featured: true
 links:
