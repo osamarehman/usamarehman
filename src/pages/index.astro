@@ -40,7 +40,6 @@ const featured: WorkItem[] = await Promise.all(work.filter((entry) => entry.data
     metrics: entry.data.metrics,
   };
 }));
-const secondary = work.filter((entry) => !entry.data.featured || !entry.data.cover);
 const runova = work.find((entry) => entry.id === 'runova-crm');
 ---
 
@@ -56,8 +55,8 @@ const runova = work.find((entry) => entry.id === 'runova-crm');
       </div>
     </div>
     <div class="more-work" data-reveal>
-      <p class="mono-label">More selected builds</p>
-      {secondary.map((entry) => (
+      <p class="mono-label">Every case study</p>
+      {work.map((entry) => (
         <a class="more-work-row" href={`/work/${entry.id}`}>
           <span>{String(entry.data.order).padStart(2, '0')}</span>
           <strong>{entry.data.client}</strong>
