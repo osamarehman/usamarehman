@@ -14,6 +14,10 @@ const work = defineCollection({
       type: z.string(),
       stack: z.array(z.string()).default([]),
       summary: z.string(),
+      // Page <title>. Lead with what was built, then the client. Falls back to "Client | Usama Rehman".
+      seoTitle: z.string().optional(),
+      // Meta description. Main number first, under about 155 characters. Falls back to summary.
+      description: z.string().max(160).optional(),
       challenge: z.string().optional(),
       architecture: z.string().optional(),
       outcome: z.string().optional(),
