@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 client: ClientSpring
 title: AI marketing-asset generator with a Claude chat
 headlineMetric: 600+ automated tests

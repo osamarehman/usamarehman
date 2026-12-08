@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 client: Climartis
 title: Heat pump configurator in three languages
 headlineMetric: German, French and English
