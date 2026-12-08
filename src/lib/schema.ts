@@ -1,0 +1,77 @@
+import { SITE, SERVICES } from '../data/site';
+
+// One @id per entity, shared by every page, so search and AI engines tie them together.
+export const HOME_URL = new URL('/', SITE.url).toString();
+export const PERSON_ID = `${HOME_URL}#usama`;
+export const WEBSITE_ID = `${HOME_URL}#website`;
+export const SERVICE_ID = `${HOME_URL}#service`;
+
+export const absolute = (path: string) => new URL(path, SITE.url).toString();
+export const ref = (id: string) => ({ '@id': id });
+
+const address = { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'PK' };
+
+export const websiteNode = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: SITE.name,
+  url: HOME_URL,
+  inLanguage: 'en',
+  publisher: ref(PERSON_ID),
+};
+
+export const personNode = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: SITE.name,
+  url: HOME_URL,
+  image: absolute('/profile.png'),
+  jobTitle: SITE.role,
+  description: 'Independent systems and AI engineer. Builds custom CRMs, AI phone agents and coded automations, runs them on a server the client owns, and stays on to run them.',
+  email: `mailto:${SITE.email}`,
+  address,
+  knowsAbout: [
+    'Custom CRM development',
+    'AI phone agents',
+    'Member and client portals',
+    'Internal tools',
+    'Workflow automation',
+    'Replacing n8n, Zapier and Make with code',
+    'Data migration',
+    'Self-hosted infrastructure',
+    'PostgreSQL',
+    'Flask',
+    'React',
+    'VAPI',
+    'Claude',
+  ],
+  sameAs: Object.values(SITE.links),
+};
+
+export const professionalServiceNode = {
+  '@type': 'ProfessionalService',
+  '@id': SERVICE_ID,
+  name: `${SITE.name}, ${SITE.role}`,
+  url: HOME_URL,
+  image: absolute('/profile.png'),
+  description: SITE.lead,
+  email: SITE.email,
+  address,
+  founder: ref(PERSON_ID),
+  areaServed: [
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Australia' },
+    { '@type': 'Place', name: 'Europe' },
+  ],
+  serviceType: SERVICES.filter((service) => service.category !== 'team').map((service) => service.title),
+};
+
+export const breadcrumbs = (items: { name: string; path: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: absolute(item.path),
+  })),
+});
