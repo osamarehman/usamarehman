@@ -37,4 +37,19 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    // Shown in search results and link previews. Keep it under about 155 characters.
+    description: z.string().max(170),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    // Slugs of case studies in src/content/work that the post draws on.
+    related: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { work, blog };

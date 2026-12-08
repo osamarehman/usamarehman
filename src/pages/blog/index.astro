@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowUpRight } from '../../components/Icons';
+import { SITE } from '../../data/site';
+import { getPosts, readingMinutes, formatDate } from '../../lib/blog';
+
+const posts = await getPosts();
+const pageUrl = new URL('/blog', SITE.url).toString();
+---
+
+<BaseLayout title="Notes on custom CRMs, AI agents and coded automations | Usama Rehman" description="Plain write-ups from systems I build and run for clients: custom CRMs, AI phone agents, coded automations and servers the client owns.">
+  <Fragment slot="head">
+    {posts.length === 0 && <meta name="robots" content="noindex, follow" />}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: `${SITE.name}: notes`,
+      url: pageUrl,
+      author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+      blogPost: posts.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.data.title,
+        url: new URL(`/blog/${post.id}`, SITE.url).toString(),
+        datePublished: post.data.pubDate.toISOString(),
+      })),
+    })} />
+  </Fragment>
+
+  <header class="page-hero shell" data-reveal>
+    <p class="mono-label">Notes // from production</p>
+    <h1>What I learn running<br /><em>client systems.</em></h1>
+    <p>How the builds work, what broke, and what it cost. Written for the owner first and the developer second. New posts come out weekly. <a class="blog-rss" href="/rss.xml">RSS feed</a></p>
+  </header>
+
+  <section class="blog-index shell" aria-label="All posts">
+    {posts.length === 0 && <p class="blog-empty">No posts yet.</p>}
+    {posts.map((post) => (
+      <a class="blog-card" href={`/blog/${post.id}`} data-reveal>
+        <p class="blog-card-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <span>{readingMinutes(post.body)} min read</span>
+          {post.data.tags.slice(0, 2).map((tag) => <span>{tag}</span>)}
+        </p>
+        <h2>{post.data.title}</h2>
+        <p class="blog-card-description">{post.data.description}</p>
+        <span class="text-link">Read the post <ArrowUpRight size={15} /></span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-rss { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .blog-index { padding-bottom: 110px; }
+  .blog-empty { padding-block: 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .blog-card { display: grid; gap: 18px; padding-block: 44px; border-top: 1px solid var(--line); }
+  .blog-card:last-child { border-bottom: 1px solid var(--line); }
+  .blog-card-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .blog-card-meta > * + *::before { content: '·'; margin-right: 18px; color: var(--accent); }
+  .blog-card h2 { max-width: 24ch; font-size: clamp(28px, 3.4vw, 46px); font-weight: 540; letter-spacing: -0.04em; line-height: 1.05; transition: color 0.25s ease; }
+  .blog-card:hover h2 { color: var(--accent); }
+  .blog-card-description { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .blog-card .text-link { color: var(--accent); }
+</style>
