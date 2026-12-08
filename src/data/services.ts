@@ -97,6 +97,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'Within 30 days. Everything is set up and running on your own server in that time.',
       },
       {
+        q: 'What does a custom CRM cost?',
+        a: 'From $149 a month.',
+      },
+      {
         q: 'How are changes shipped after launch?',
         a: 'Through a review-and-deploy pipeline. Each change is gated on tests, reviewed by Claude and rolled back automatically if it fails. For Capitol Improvements it has shipped more than 300 changes, each gated on 4,100+ automated tests.',
       },
@@ -148,6 +152,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: 'Can you set up an AI receptionist for tradies in Australia?',
         a: 'Yes. I build it the same way: an Australian phone number, your hours in your own time zone, and bookings into your calendar or CRM. I already work Australian hours for clients in Perth, such as [Atrium Homes](/work/atrium-homes) and [Transformula](/work/transformula).',
+      },
+      {
+        q: 'How do you know it works?',
+        a: "I read the calls. When I analysed the live agent's real calls, 9 of 29 conversations ended in a booking. That analysis is what I rebuilt the agent from.",
       },
       {
         q: 'Can I try it?',
