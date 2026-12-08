@@ -135,7 +135,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What is it built on?',
-        a: 'The phone agent runs on VAPI. Across my builds I use the Claude API, OpenAI and Gemini.',
+        a: 'The phone agent runs on VAPI, a voice orchestration platform for AI phone calls. Across my builds I use the Claude API, OpenAI and Gemini.',
       },
       {
         q: 'Does it connect to the CRM we already have?',
@@ -407,6 +407,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: 'What does it cost to run?',
         a: "About $25 a month for the server. That's the hosting cost, not the cost of the build.",
+      },
+      {
+        q: 'Which hosting provider do you use?',
+        a: "Whichever you choose. The account is yours, so the server can sit at Hetzner, Contabo or any provider that gives you a Linux server. I set it up there the same way.",
       },
       {
         q: 'What happens if it breaks or a deploy goes wrong?',
