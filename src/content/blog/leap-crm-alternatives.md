@@ -63,7 +63,7 @@ I'm not putting LEAP's price next to it. LEAP publishes its plans on [its pricin
 
 ## Who owns the code and the data?
 
-On the own-server plan, you do. The CRM is ordinary code in a repo you own, and the server sits in your own cloud account. On the managed plan I host and run it for you, and the code stays with me. Both come with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
+On the own-server plan, you do. The CRM is ordinary code in a repo you own, and the server sits in your own cloud account. On the managed plan I host and run it for you, and the code stays with me. If you leave, you get a full export of your data. On both plans, importing your data from LEAP is free. Both come with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
 
 ## Who keeps it running after launch?
 
