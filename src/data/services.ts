@@ -112,6 +112,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The roofing CRM and the LEAP migration' },
       { label: 'Runova CRM', href: '/work/runova-crm', note: 'My own CRM product for home-improvement contractors' },
+      { label: 'LEAP CRM alternatives', href: '/blog/leap-crm-alternatives', note: 'Another tool, or your own CRM' },
       { label: 'Migrations', href: '/services/migrations', note: 'Data moved with parity proven' },
       { label: 'AI phone agent', href: '/services/ai-phone-agent', note: 'Books appointments into the CRM' },
     ],
@@ -388,6 +389,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: 'Capitol Improvements', href: CI, note: 'The LEAP migration and the Webflow move' },
       { label: 'LunoMotion', href: LM, note: 'The hotel KPI dashboard migration' },
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'Where the data often lands' },
+      { label: 'LEAP CRM alternatives', href: '/blog/leap-crm-alternatives', note: 'How the LEAP move worked' },
     ],
   },
   {
