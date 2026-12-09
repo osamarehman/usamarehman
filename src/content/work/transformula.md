@@ -70,7 +70,7 @@ gallery:
     caption: Member journey log · Test data
 kind: portal
 featured: true
-updated: 2026-12-09
+updated: 2026-12-08
 ---
 
 ## Lead management for personal-training gyms
