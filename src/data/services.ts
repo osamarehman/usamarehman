@@ -55,6 +55,7 @@ export const PRICING: PricingPlan[] = [
     then: 'setup, then $149 a month',
     points: [
       'I host it, run it and keep it updated.',
+      'The code stays with me. To own it, choose Own server.',
       'The server is included in the monthly fee. No separate hosting bill.',
     ],
   },
@@ -78,10 +79,10 @@ export const STAY_ON = 'I build it, deploy it and keep running it. Capitol Impro
 
 export const SERVICES_INDEX = {
   title: 'Services: custom CRMs, AI phone agents, automations | Usama Rehman',
-  description: 'Seven things I build for businesses that have outgrown a CRM, a billing system or no-code workflows. Ordinary code, on a server you own.',
+  description: 'Seven things I build for businesses that have outgrown a CRM, a billing system or no-code workflows. Ordinary code on its own server, hosted by me or yours outright.',
   h1: 'What I build',
   entity:
-    "I'm Usama Rehman, an independent systems and AI engineer in Hyderabad, Pakistan, working US and Australian business hours. I build custom CRMs, AI phone agents, member portals and coded automations for roofing and exteriors, home building, gyms and coaching, M&A deal sourcing and other businesses that have outgrown their tools. Everything runs on a server the client owns, and I stay on to run it.",
+    "I'm Usama Rehman, an independent systems and AI engineer in Hyderabad, Pakistan, working US and Australian business hours. I build custom CRMs, AI phone agents, member portals and coded automations for roofing and exteriors, home building, gyms and coaching, M&A deal sourcing and other businesses that have outgrown their tools. Everything runs on its own server, hosted by me or owned by the client, and I stay on to run it.",
 };
 
 const CI = '/work/capitol-improvements';
@@ -126,7 +127,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run and who owns it?',
-        a: "It depends on the plan. On the managed plan I host and run it for you, and the server is included in the monthly fee. On the own-server plan you own the app, the code and the server, which sits in your own cloud account. Both come with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
+        a: "It depends on the plan. On the managed plan I host and run it for you, the server is included in the monthly fee and the code stays with me. On the own-server plan you own the app, the code and the server, which sits in your own cloud account. Both come with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
         q: 'How long does it take to set up?',
@@ -227,7 +228,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: 'Member portals built on PerfectGym, Trainerize and Stripe',
     serviceType: 'Member portal development',
     answer:
-      'I build member and client portals that mirror your billing or membership system, so members see their own data in a portal you own. For Transformula and Chasing Better 247, a coaching business and a gym group in Perth, the portals mirror 42,000 members and 85,000 contracts from PerfectGym. The enrollment pipeline created 7,564 training-app accounts on launch day.',
+      'I build member and client portals that mirror your billing or membership system, so members see their own data in one portal. For Transformula and Chasing Better 247, a coaching business and a gym group in Perth, the portals mirror 42,000 members and 85,000 contracts from PerfectGym. The enrollment pipeline created 7,564 training-app accounts on launch day.',
     proof: [
       { value: '42,000', label: 'members mirrored from PerfectGym', client: 'Transformula and Chasing Better 247', href: TF },
       { value: '85,000', label: 'contracts mirrored from PerfectGym', client: 'Transformula and Chasing Better 247', href: TF },
@@ -294,7 +295,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'Convert an Excel or Google Sheets file to a web app',
-        a: "Send me the file. It shows me how the business runs today, and I build a web app that does the same job on your own server, with its own sign-in. For Atrium Homes the starting point was one Excel workbook, and the working demo was ready the same day. A sheet can also stay the place you edit: Soleco's quote tool ran its copy and battery prices from a Google Sheet, with no developer needed. See the [heat pump configurator](/work/climartis).",
+        a: "Send me the file. It shows me how the business runs today, and I build a web app that does the same job on its own server, with its own sign-in. For Atrium Homes the starting point was one Excel workbook, and the working demo was ready the same day. A sheet can also stay the place you edit: Soleco's quote tool ran its copy and battery prices from a Google Sheet, with no developer needed. See the [heat pump configurator](/work/climartis).",
       },
       {
         q: 'When has a spreadsheet stopped being enough?',
@@ -318,7 +319,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run?',
-        a: 'On your own server, with nightly backups. More on [running it on your own server](/services/your-own-server).',
+        a: 'On its own server, with nightly backups, managed by me or in your own cloud account. More on [running it on your own server](/services/your-own-server).',
       },
     ],
     related: [
@@ -330,14 +331,14 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'replace-n8n-with-code',
     name: 'Replace n8n with code',
-    short: 'n8n, Zapier or Make workflows rebuilt as coded services you own.',
+    short: 'n8n, Zapier or Make workflows rebuilt as coded services on their own server.',
     headline: 'Four n8n workflows replaced, 508 daily runs with no failures',
     title: 'Replace n8n with code: Python, built with Claude | Usama Rehman',
-    description: 'n8n, Zapier or Make workflows rebuilt as coded services you own. Four n8n workflows replaced for a gym group: 508 daily runs with no failures.',
-    h1: 'Replace n8n, Zapier or Make workflows with code you own',
+    description: 'n8n, Zapier or Make workflows rebuilt as coded services on their own server. Four n8n workflows replaced for a gym group: 508 daily runs with no failures.',
+    h1: 'Replace n8n, Zapier or Make workflows with coded services',
     serviceType: 'Workflow automation development',
     answer:
-      'I rebuild n8n, Zapier and Make workflows as coded services in a repo you own, running on your own server. I build them with Claude Code and I do the architecture and the review myself. For Transformula, four n8n workflows became coded services that have sent 2,047 check-in messages across 508 daily runs with no failures.',
+      'I rebuild n8n, Zapier and Make workflows as coded services on their own server, managed by me or in your own cloud account. I build them with Claude Code and I do the architecture and the review myself. For Transformula, four n8n workflows became coded services that have sent 2,047 check-in messages across 508 daily runs with no failures.',
     proof: [
       { value: '4', label: 'n8n workflows replaced by coded services', client: 'Transformula', href: TF },
       { value: '508', label: 'daily runs with no failures', client: 'Transformula', href: TF },
@@ -354,7 +355,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'An n8n alternative: your workflows as code',
-        a: 'Moving to another no-code tool keeps the same weak points. I rebuild each workflow as a coded service in a repo you own, with tests on every change, running on your own server. For LunoMotion, 11 n8n workflows became one application.',
+        a: 'Moving to another no-code tool keeps the same weak points. I rebuild each workflow as a coded service with tests on every change, running on its own server. For LunoMotion, 11 n8n workflows became one application.',
       },
       {
         q: 'When should you keep n8n?',
@@ -374,7 +375,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Do you still build in n8n?',
-        a: 'No n8n, Zapier or Make in new builds. New work is ordinary code in a repo you own.',
+        a: 'No n8n, Zapier or Make in new builds. New work is ordinary code. On the own-server plan the repo is yours.',
       },
     ],
     related: [
@@ -443,7 +444,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: 'Your systems on a server you own',
     serviceType: 'Self-hosted deployment and operations',
     answer:
-      'Everything I build runs on its own server, with encrypted backups and a written runbook. There are two ways to have it. On the managed plan I host it, and the server is included in the monthly fee. On the own-server plan you buy it outright, and the app, the code and the server sit in your own accounts. Either way I set it up, deploy to it and keep running it.',
+      'Everything I build runs on its own server, with encrypted backups and a written runbook. There are two ways to have it. On the managed plan I host it, the server is included in the monthly fee and the code stays with me. On the own-server plan you buy it outright, and the app, the code and the server sit in your own accounts. Either way I set it up, deploy to it and keep running it.',
     proof: [
       { value: '$5,999', label: 'to own the app and the server outright', client: 'Custom CRM' },
       { value: '18-minute', label: 'cutover between hosting providers', client: 'Capitol Improvements', href: CI },
@@ -457,7 +458,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'What does "a server you own" mean?',
-        a: 'On the own-server plan the server sits in your own cloud account. The code sits in a repo you own. The data stays with you.',
+        a: 'On the own-server plan the server sits in your own cloud account. The code sits in a repo you own. The data stays with you. On the managed plan I host the server and keep the code.',
       },
       {
         q: 'What does it cost to run?',
@@ -481,7 +482,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What if you are not around?',
-        a: 'The runbook says how the system runs, and the repo and the server are yours. I also stay on. Capitol Improvements kept me for three years.',
+        a: 'The runbook says how the system runs. On the own-server plan the repo and the server are yours. I also stay on. Capitol Improvements kept me for three years.',
       },
     ],
     pricing: true,

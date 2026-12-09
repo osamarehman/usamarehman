@@ -21,12 +21,12 @@ export const GET: APIRoute = async () => {
 
   const text = `# ${SITE.name}
 
-> ${SITE.name} is an independent systems and AI engineer based in ${SITE.location} (${SITE.timezone}), working remotely with businesses in the US, Australia and Europe. He builds custom CRMs, AI phone agents, member portals and coded automations for businesses that have outgrown their CRM, billing system or no-code workflows, deploys them on a server the client owns, and stays on to run them.
+> ${SITE.name} is an independent systems and AI engineer based in ${SITE.location} (${SITE.timezone}), working remotely with businesses in the US, Australia and Europe. He builds custom CRMs, AI phone agents, member portals and coded automations for businesses that have outgrown their CRM, billing system or no-code workflows, deploys each one on its own server, hosted by him or owned by the client, and stays on to run them.
 
 Facts:
 - 30+ clients since 2022, mainly roofing and construction, gyms and coaching, and M&A.
 - Upwork: Top Rated Plus, 100% Job Success, 47 contracts, 4,560 hours, since 2022.
-- Builds in ordinary code in a repo the client owns. No n8n, Zapier or Make in new builds. Hosting is one server per system with encrypted backups and a runbook, on one of two plans. Managed: hosted by Usama, server included in the monthly fee. Own server: the client owns the app, the code and the server in their own cloud account. AI usage is billed to the client by their AI provider on both. Custom CRM pricing: managed $999 setup, then $149 a month. Own server $5,999 once, with 3 months of care included, then $149 a month for care.
+- Builds in ordinary code. No n8n, Zapier or Make in new builds. Hosting is one server per system with encrypted backups and a runbook, on one of two plans. Managed: hosted and run by Usama, server included in the monthly fee, the code stays with Usama. Own server: the client owns the app, the code and the server in their own cloud account. AI usage is billed to the client by their AI provider on both. Custom CRM pricing: managed $999 setup, then $149 a month. Own server $5,999 once, with 3 months of care included, then $149 a month for care.
 - Works US and Australian business hours.
 - To start a project: send the workflow that costs the most hours through the contact form at ${SITE.url}/#contact or email ${SITE.email}.
 
