@@ -29,6 +29,17 @@ const schema = [
       { '@type': 'Country', name: 'Australia' },
       { '@type': 'Place', name: 'Europe' },
     ],
+    ...(service.offers?.length
+      ? {
+          offers: service.offers.map((offer) => ({
+            '@type': 'Offer',
+            name: offer.name,
+            price: offer.price,
+            priceCurrency: 'USD',
+            description: offer.description,
+          })),
+        }
+      : {}),
   },
   breadcrumbs([
     { name: 'Home', path: '/' },
