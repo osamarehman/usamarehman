@@ -38,6 +38,8 @@ export interface ServicePage {
   related: { label: string; href: string; note: string }[];
   /** Show the side-by-side pricing block (managed vs own server). */
   pricing?: boolean;
+  /** Line shown above the two plans, for pages whose own service is priced differently (migrations). */
+  pricingLead?: string;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
   offers?: { name: string; price: string; description: string; monthly?: string }[];
   /** One result line appended to this service's entry in /llms.txt. */
@@ -447,6 +449,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'What do you migrate to?',
         a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. When you move to a custom CRM, importing your data from the tools you use now is free on both plans.',
       },
+      {
+        q: 'What does a migration cost?',
+        a: 'Nothing. Moving your data is free on both plans. You pay for the system it moves into: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once.',
+      },
     ],
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The LEAP migration and the Webflow move' },
@@ -454,6 +460,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'Where the data often lands' },
       { label: 'LEAP CRM alternatives', href: '/blog/leap-crm-alternatives', note: 'How the LEAP move worked' },
     ],
+    pricing: true,
+    pricingLead: 'The migration itself is free. You pay for the system your data moves into, on one of these two plans.',
+    offers: [{ name: 'Data migration', price: '0', description: 'Moving your data is free on both plans.' }, ...OFFERS],
+    result: 'The migration itself is free on both plans.',
   },
   {
     slug: 'your-own-server',
