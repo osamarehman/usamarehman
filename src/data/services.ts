@@ -90,7 +90,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run and who owns it?',
-        a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. That server costs about $25 a month and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
+        a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. The server is included in the monthly fee and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
         q: 'How long does it take to set up?',
@@ -98,7 +98,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does a custom CRM cost?',
-        a: 'From $149 a month.',
+        a: '$999 once for the setup, then $149 a month. The monthly fee includes the server it runs on, so there is no separate hosting bill. The only other cost is AI usage, which your AI provider bills to you directly.',
       },
       {
         q: 'How are changes shipped after launch?',
