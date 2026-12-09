@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ArrowRight, ArrowUpRight } from '../../components/Icons';
 import { PROCESS } from '../../data/site';
-import { SERVICE_PAGES, STAY_ON, answerHtml, answerText, type ServicePage } from '../../data/services';
+import { PRICING, PRICING_NOTE, SERVICE_PAGES, STAY_ON, answerHtml, answerText, type ServicePage } from '../../data/services';
 import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -94,6 +94,26 @@ const schema = [
         <p>{service.whoNotFor}</p>
       </div>
     </section>
+
+    {service.pricing && (
+      <section class="service-pricing shell" aria-labelledby="pricing-title">
+        <div class="service-section-head" data-reveal>
+          <p class="mono-label">// pricing</p>
+          <h2 id="pricing-title">Two ways to pay for a custom CRM.</h2>
+        </div>
+        <div class="pricing-grid" data-reveal>
+          {PRICING.map((plan) => (
+            <div class="pricing-plan">
+              <p class="mono-label">{plan.name}</p>
+              <p class="pricing-price"><strong>{plan.price}</strong> <span>{plan.then}</span></p>
+              <ul>{plan.points.map((point) => <li>{point}</li>)}</ul>
+              <a class="button button-small" href="/#contact">Start a project <ArrowUpRight size={14} /></a>
+            </div>
+          ))}
+        </div>
+        <p class="pricing-note" data-reveal>{PRICING_NOTE}</p>
+      </section>
+    )}
 
     <section class="service-process shell" aria-labelledby="process-title">
       <div class="service-section-head" data-reveal>

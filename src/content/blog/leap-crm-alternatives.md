@@ -56,13 +56,13 @@ Your old data is the one part you can't redo. Find out early what comes out of L
 
 ## What does a custom CRM cost?
 
-$999 once for the setup, then $149 a month. It runs on one server in your own cloud account, at the provider you pick, and that server is included in the monthly fee. There is no separate hosting bill. Everything is set up within 30 days.
+There are two plans. Managed is $999 once for the setup, then $149 a month. I host it, and the server is included in the monthly fee, so there is no separate hosting bill. Own server is $5,999 once. You own the app and the server, at the provider you pick, and the first 3 months of care are included. After that, care is $149 a month. On both plans, AI usage is billed to you by your AI provider. Everything is set up within 30 days.
 
 I'm not putting LEAP's price next to it. LEAP publishes its plans on [its pricing page](https://leaptodigital.com/pricing), and the fair comparison depends on how many users you have.
 
 ## Who owns the code and the data?
 
-You do. The CRM is ordinary code in a repo you own. The server sits in your own cloud account with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
+On the own-server plan, you do. The CRM is ordinary code in a repo you own, and the server sits in your own cloud account. On the managed plan I host it for you. Both come with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
 
 ## Who keeps it running after launch?
 
