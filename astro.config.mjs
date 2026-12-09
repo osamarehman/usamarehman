@@ -22,6 +22,16 @@ const postDates = Object.fromEntries(
 );
 const newestPost = Object.values(postDates).sort().at(-1);
 
+// Last content change of the home page and the service pages, kept in src/data next to the copy.
+const HOME_UPDATED = readFileSync('./src/data/site.ts', 'utf8').match(/HOME_UPDATED = '([\d-]+)'/)[1];
+const servicesSrc = readFileSync('./src/data/services.ts', 'utf8');
+const SERVICES_UPDATED = servicesSrc.match(/SERVICES_UPDATED = '([\d-]+)'/)[1];
+const serviceDates = Object.fromEntries(
+  servicesSrc.split(/\n  \{\n    slug: '/).slice(1)
+    .map((block) => [`/services/${block.split("'")[0]}`, block.match(/^    updated: '([\d-]+)'/m)?.[1]])
+    .filter(([, date]) => date && date > SERVICES_UPDATED),
+);
+
 export default defineConfig({
   site: 'https://www.usamarehman.dev',
   output: 'static',
@@ -34,10 +44,11 @@ export default defineConfig({
     sitemap({
       // Keep /blog out of the sitemap until the first post is published (fix 19).
       filter: (page) => hasPosts || !/\/blog\/?$/.test(page),
-      // lastmod for the service pages (fix 3/13). Other pages keep their current entries.
+      // lastmod for home, /services and each service page from the dates in src/data, posts from front matter.
       serialize(item) {
         const path = new URL(item.url).pathname;
-        if (/\/services(\/|$)/.test(path)) item.lastmod = '2026-12-08';
+        if (path === '/') item.lastmod = HOME_UPDATED;
+        if (/^\/services(\/|$)/.test(path)) item.lastmod = serviceDates[path] ?? SERVICES_UPDATED;
         if (postDates[path]) item.lastmod = postDates[path];
         if (path === '/blog' && newestPost) item.lastmod = newestPost;
         return item;

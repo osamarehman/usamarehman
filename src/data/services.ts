@@ -3,6 +3,8 @@
 // Answers may hold internal links written as [text](/path). They render as <a> on the page and as
 // plain text in the FAQPage structured data.
 
+// Sitemap lastmod for the service pages and /services. Bump it when copy shared by every
+// service page changes. A page whose own copy changes gets its own `updated` date below.
 export const SERVICES_UPDATED = '2026-12-09';
 
 export interface ProofItem {
@@ -38,6 +40,10 @@ export interface ServicePage {
   pricing?: boolean;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
   offers?: { name: string; price: string; description: string; monthly?: string }[];
+  /** One result line appended to this service's entry in /llms.txt. */
+  result?: string;
+  /** Sitemap lastmod for this page (YYYY-MM-DD) when it changed after SERVICES_UPDATED. */
+  updated?: string;
 }
 
 export interface PricingPlan {
@@ -165,7 +171,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     short: 'A phone agent that checks live calendars and books into your CRM.',
     headline: 'Call the demo at (240) 820-3353',
     title: 'AI receptionist and phone agent for roofing companies | Usama Rehman',
-    description: 'An AI phone agent that checks each rep\'s live calendar and books into your CRM. Built on VAPI for a roofing company. Call the demo: (240) 820-3353.',
+    description: 'An AI phone agent on VAPI that checks each rep\'s live calendar and books into your CRM. 32 roof inspections booked in 13 days. Demo: (240) 820-3353.',
+    result: 'In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59.',
     h1: 'AI receptionist for roofing companies and contractors',
     serviceType: 'AI phone agent development',
     answer:
@@ -424,7 +431,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What do you migrate to?',
-        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account.',
+        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. When you move to a custom CRM, importing your data from the tools you use now is free on both plans.',
       },
     ],
     related: [

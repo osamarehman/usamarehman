@@ -33,7 +33,7 @@ Facts:
 ## Services
 
 - [All services](${url('/services')}): every service, one page each.
-${SERVICE_PAGES.map((page) => `- [${page.name}](${url(`/services/${page.slug}`)}): ${oneLine(page.short)}`).join('\n')}
+${SERVICE_PAGES.map((page) => `- [${page.name}](${url(`/services/${page.slug}`)}): ${oneLine(page.short)}${page.result ? ` ${page.result}` : ''}`).join('\n')}
 
 ## Case studies
 
