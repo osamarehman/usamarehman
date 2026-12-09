@@ -451,7 +451,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does a migration cost?',
-        a: 'Nothing. Moving your data is free on both plans. You pay for the system it moves into: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once.',
+        a: 'You pay for the system your data moves into, on one of two plans: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once. Importing your data from the tools you use now is included at no extra cost.',
       },
     ],
     related: [
@@ -461,9 +461,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: 'LEAP CRM alternatives', href: '/blog/leap-crm-alternatives', note: 'How the LEAP move worked' },
     ],
     pricing: true,
-    pricingLead: 'The migration itself is free. You pay for the system your data moves into, on one of these two plans.',
-    offers: [{ name: 'Data migration', price: '0', description: 'Moving your data is free on both plans.' }, ...OFFERS],
-    result: 'The migration itself is free on both plans.',
+    pricingLead: 'Importing your data from the tools you use now is free on both plans.',
+    offers: OFFERS.map((offer) => ({ ...offer, description: `${offer.description} Importing data from the tools the client uses now is free.` })),
+    result: 'Importing your data is free on both plans.',
   },
   {
     slug: 'your-own-server',
