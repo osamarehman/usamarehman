@@ -59,6 +59,7 @@ gallery:
 links:
   - { label: Visit clientspring.ai, href: "https://clientspring.ai" }
 kind: editor
+updated: 2026-12-09
 ---
 
 ## What did ClientSpring need?

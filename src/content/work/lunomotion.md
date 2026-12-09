@@ -30,6 +30,7 @@ coverAlt: "Diagram of the deal-sourcing pipeline: an acquisition mandate turned 
 coverCaption: Pipeline diagram · Project figures
 kind: pipeline
 featured: true
+updated: 2026-12-09
 ---
 
 ## Four builds under the engagement
