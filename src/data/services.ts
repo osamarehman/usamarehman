@@ -146,7 +146,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does a custom CRM cost?',
-        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app and the server are yours. It includes 3 months of care. After that, care is optional at $149 a month. On both plans AI usage is billed to you directly by your AI provider. The same two plans apply to AI phone agents and automations.',
+        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app, the code and the server are yours. It includes 3 months of care. After that, care is optional at $149 a month. On both plans AI usage is billed to you directly by your AI provider. The same two plans apply to AI phone agents and automations.',
       },
       {
         q: 'How are changes shipped after launch?',

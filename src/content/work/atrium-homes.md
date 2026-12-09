@@ -47,5 +47,5 @@ gallery:
     caption: Sign-in and passkey access
 kind: editor
 featured: true
-updated: 2026-12-09
+updated: 2026-12-08
 ---

@@ -57,7 +57,7 @@ Your old data is the one part you can't redo. Find out early what comes out of L
 
 ## What does a custom CRM cost?
 
-There are two plans. Managed is $999 once for the setup, then $149 a month. I host it, and the server is included in the monthly fee, so there is no separate hosting bill. Own server is $5,999 once. You own the app and the server, at the provider you pick, and the first 3 months of care are included. After that, care is optional, at $149 a month. On both plans, AI usage is billed to you by your AI provider. Everything is set up within 30 days.
+There are two plans. Managed is $999 once for the setup, then $149 a month. I host it, and the server is included in the monthly fee, so there is no separate hosting bill. Own server is $5,999 once. You own the app, the code and the server, at the provider you pick, and the first 3 months of care are included. After that, care is optional, at $149 a month. On both plans, AI usage is billed to you by your AI provider. Everything is set up within 30 days.
 
 I'm not putting LEAP's price next to it. LEAP publishes its plans on [its pricing page](https://leaptodigital.com/pricing), and the fair comparison depends on how many users you have.
 
