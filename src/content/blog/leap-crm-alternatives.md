@@ -17,7 +17,7 @@ There are two kinds.
 
 **Another off-the-shelf roofing CRM.** The names that come up most in roofing CRM roundups are AccuLynx, JobNimbus and Roofr. ServiceTitan and Jobber show up too, usually for bigger or multi-trade companies. A lot of those roundups are written by a vendor ranking its own product, so read them that way. I won't rank them here. Book a demo of each and walk your last three jobs through it, from the first call to the final payment. The tools that handle all three without a workaround are your shortlist.
 
-**A CRM built for your company.** It follows the steps your team actually does, it holds your old data and it runs on a server you own. That's what I build as a [custom roofing CRM](/services/custom-crm).
+**A CRM built for your company.** It follows the steps your team actually does, it holds your old data and it runs on its own server. That's what I build as a [custom roofing CRM](/services/custom-crm).
 
 One more, and it's mine. [Runova CRM](/work/runova-crm) is my own CRM product for home-improvement contractors. It has lead, sales, sold and production pipelines, a 7-step appointment workflow and estimators for 6 trades. It's in active development, and the demo is public at crm.runova.dev.
 
@@ -63,7 +63,7 @@ I'm not putting LEAP's price next to it. LEAP publishes its plans on [its pricin
 
 ## Who owns the code and the data?
 
-On the own-server plan, you do. The CRM is ordinary code in a repo you own, and the server sits in your own cloud account. On the managed plan I host it for you. Both come with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
+On the own-server plan, you do. The CRM is ordinary code in a repo you own, and the server sits in your own cloud account. On the managed plan I host and run it for you, and the code stays with me. Both come with encrypted backups and a written runbook. Moving hosts later is a short job. I moved Capitol's server between two hosting providers in an 18-minute cutover. More on [running it on your own server](/services/your-own-server).
 
 ## Who keeps it running after launch?
 
