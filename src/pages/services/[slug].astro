@@ -124,6 +124,7 @@ const schema = [
           <p class="mono-label">// pricing</p>
           <h2 id="pricing-title">Two ways to pay, the same for everything I build.</h2>
         </div>
+        {service.pricingLead && <p class="pricing-lead" data-reveal>{service.pricingLead}</p>}
         <div class="pricing-grid" data-reveal>
           {PRICING.map((plan) => (
             <div class="pricing-plan">
