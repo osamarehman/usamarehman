@@ -56,7 +56,7 @@ Your old data is the one part you can't redo. Find out early what comes out of L
 
 ## What does a custom CRM cost?
 
-From $149 a month. It runs on one server in your own cloud account, at the provider you pick, and that server costs about $25 a month. Everything is set up within 30 days.
+$999 once for the setup, then $149 a month. It runs on one server in your own cloud account, at the provider you pick, and that server is included in the monthly fee. There is no separate hosting bill. Everything is set up within 30 days.
 
 I'm not putting LEAP's price next to it. LEAP publishes its plans on [its pricing page](https://leaptodigital.com/pricing), and the fair comparison depends on how many users you have.
 
