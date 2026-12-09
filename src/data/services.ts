@@ -431,7 +431,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What do you migrate to?',
-        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account.',
+        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. When you move to a custom CRM, importing your data from the tools you use now is free on both plans.',
       },
     ],
     related: [
