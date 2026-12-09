@@ -123,6 +123,10 @@ def main():
         pages['services-' + os.path.basename(f)[:-5]] = 'services/' + os.path.basename(f)
     for f in glob.glob(os.path.join(REPO, 'dist/work/*.html')):
         pages['work-' + os.path.basename(f)[:-5]] = 'work/' + os.path.basename(f)
+    if os.path.exists(os.path.join(REPO, 'dist/blog.html')):
+        pages['blog'] = 'blog.html'
+    for f in glob.glob(os.path.join(REPO, 'dist/blog/*.html')):
+        pages['blog-' + os.path.basename(f)[:-5]] = 'blog/' + os.path.basename(f)
     cards = {}
     for name, rel in sorted(pages.items()):
         main_t, tail, desc = page_meta(rel)
@@ -131,10 +135,12 @@ def main():
             cards[name] = (f"Case study · {fm.get('type', 'Project')}", main_t, '', fm.get('headlineMetric', ''))
         elif name.startswith('services-'):
             cards[name] = ('Service', main_t, '', first_sentence(desc))
+        elif name.startswith('blog-'):
+            cards[name] = ('Notes · from production', main_t, '', first_sentence(desc))
         elif name == 'home':
             cards[name] = ('Custom CRMs · AI phone agents · Automations', main_t, tail, 'On a server you own. Clients in the US, Australia and Europe.')
         else:
-            cards[name] = ('Work' if name == 'work' else 'Services', main_t, tail, first_sentence(desc))
+            cards[name] = ({'work': 'Work', 'blog': 'Notes'}.get(name, 'Services'), main_t, tail, first_sentence(desc))
     out = os.path.join(REPO, 'public/og'); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()

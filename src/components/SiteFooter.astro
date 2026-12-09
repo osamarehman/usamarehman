@@ -1,8 +1,11 @@
 ---
 import { SITE } from '../data/site';
 import { SERVICE_PAGES } from '../data/services';
+import { getPosts } from '../lib/blog';
 import '../styles/services.css';
 const year = new Date().getFullYear();
+// The Notes link appears once the first post is published, like the header.
+const hasPosts = (await getPosts()).length > 0;
 ---
 
 <footer class="site-footer">
@@ -27,6 +30,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-links">
       <p class="mono-label">Direct</p>
+      {hasPosts && <a href="/blog">Notes from production</a>}
       <a href={`mailto:${SITE.email}`}>{SITE.email} <span>↗</span></a>
       <a href="tel:+12408203353">AI phone agent demo <span>↗</span></a>
       <p class="footer-time"><span class="status-dot"></span><span data-local-clock>UTC+5</span></p>

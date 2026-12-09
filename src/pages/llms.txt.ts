@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
 import { SERVICE_PAGES } from '../data/services';
+import { getPosts } from '../lib/blog';
 
 // /llms.txt (https://llmstxt.org): the entity facts and the page list in one plain file for AI crawlers.
 // Built from the same content collection as /work, so a new or renamed case study shows up here on the next build.
@@ -14,6 +15,7 @@ export const GET: APIRoute = async () => {
   const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
   const clientWork = work.filter((entry) => entry.data.category === 'client');
   const productWork = work.filter((entry) => entry.data.category === 'product');
+  const posts = await getPosts();
   const caseLine = (entry: (typeof work)[number]) =>
     `- [${entry.data.client}: ${oneLine(entry.data.title)}](${url(`/work/${entry.id}`)}): ${oneLine(entry.data.headlineMetric)}.`;
 
@@ -43,10 +45,14 @@ ${clientWork.map(caseLine).join('\n')}
 ${productWork.map(caseLine).join('\n')}
 - [Runova CRM public demo](https://crm.runova.dev): the live demo of Runova CRM, with demo data.
 
-## Pages
+${posts.length ? `## Notes
+
+${posts.map((post) => `- [${oneLine(post.data.title)}](${url(`/blog/${post.id}`)}): ${oneLine(post.data.description)}`).join('\n')}
+
+` : ''}## Pages
 
 - [Home](${url('/')}): services, products, about, how I work and contact.
-- [All work](${url('/work')}): every case study.
+- [All work](${url('/work')}): every case study.${posts.length ? `\n- [Notes](${url('/blog')}): blog posts from production work.` : ''}
 
 ## Profiles
 
