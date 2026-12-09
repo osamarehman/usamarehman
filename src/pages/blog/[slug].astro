@@ -3,7 +3,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '../../components/Icons';
 import { SITE } from '../../data/site';
-import { getPosts, readingMinutes, formatDate } from '../../lib/blog';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { getPosts, readingMinutes, formatDate, faqFromBody } from '../../lib/blog';
 import { breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -17,6 +19,10 @@ const { data } = post;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
 const url = new URL(`/blog/${post.id}`, SITE.url).toString();
+// The post's 1200x630 OG card doubles as BlogPosting.image (Google asks for one on article markup).
+const ogCard = `/og/blog-${post.id}.png`;
+const image = existsSync(join(process.cwd(), 'public', ogCard)) ? new URL(ogCard, SITE.url).toString() : undefined;
+const faq = data.faq ? faqFromBody(post.body) : [];
 
 const work = await getCollection('work', ({ data: item }) => !item.draft);
 const related = data.related
@@ -35,6 +41,7 @@ const schema = [
     description: data.description,
     url,
     mainEntityOfPage: url,
+    image,
     datePublished: data.pubDate.toISOString(),
     dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
     keywords: data.tags.join(', ') || undefined,
@@ -48,6 +55,13 @@ const schema = [
     { name: 'Notes', path: '/blog' },
     { name: data.title, path: `/blog/${post.id}` },
   ]),
+  ...(faq.length > 0
+    ? [{
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }]
+    : []),
 ];
 ---
 

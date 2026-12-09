@@ -4,6 +4,7 @@ description: "Three ways off LEAP: another roofing CRM, a custom one, or staying
 pubDate: 2026-12-09
 tags: ["Custom CRM", "Migrations"]
 related: ["capitol-improvements", "runova-crm"]
+faq: true
 ---
 
 If LEAP isn't working for your roofing company, you have three real options. Move to another roofing CRM like AccuLynx, JobNimbus or Roofr. Have a CRM built around the way your team sells and builds. Or stay on LEAP and fix the parts that hurt.
@@ -36,7 +37,7 @@ Capitol Improvements needed three things from their system. Estimating per trade
 
 So I built them a CRM in Flask, React and PostgreSQL with trade estimating, an in-home sales deck and e-signature. Over three years, more got built on top of it:
 
-- An [AI phone agent](/services/ai-phone-agent) on VAPI checks each rep's live calendar and books appointments into the CRM.
+- An [AI phone agent](/services/ai-phone-agent) on VAPI checks each rep's live calendar and books appointments into the CRM. In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59.
 - A website chatbot answers from company knowledge and books against the reps' calendars in real time.
 - A neighbor postcard system finds a finished job's neighbors, renders an AI "after" image of each house and mails a 3-card series. It has taken 1,814 orders for 611 houses.
 

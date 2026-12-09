@@ -191,7 +191,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'How do you know it works?',
-        a: "I read the calls. When I analysed the live agent's real calls, 9 of 29 conversations ended in a booking. That analysis is what I rebuilt the agent from.",
+        a: "I read the calls. When I analysed the live agent's real calls, 9 of 29 conversations ended in a booking. That analysis is what I rebuilt the agent from. In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59.",
       },
       {
         q: 'Can I try it?',
