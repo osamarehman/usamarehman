@@ -16,3 +16,28 @@ export function readingMinutes(body = ''): number {
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
+
+/** Markdown to the plain text a reader sees: no link targets, emphasis, list markers or code fences. */
+function plainText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__|\*|_|`)(.+?)\1/g, '$2')
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Question-and-answer pairs from every "## ...?" section of a post body, for FAQPage. */
+export function faqFromBody(body = ''): { q: string; a: string }[] {
+  const sections = body.split(/^## /m).slice(1);
+  return sections
+    .map((section) => {
+      const [heading, ...rest] = section.split('\n');
+      const text = rest.join('\n').split(/^#{1,2} /m)[0];
+      return { q: heading.trim(), a: plainText(text) };
+    })
+    .filter(({ q, a }) => q.endsWith('?') && a.length > 0);
+}

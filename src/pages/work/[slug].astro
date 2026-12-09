@@ -6,6 +6,7 @@ import ServiceArtwork from '../../components/ServiceArtwork.astro';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from '../../components/Icons';
 import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 import { RELATED_WORK, SERVICE_PAGES, WORK_SERVICES } from '../../data/services';
+import { getPosts } from '../../lib/blog';
 
 export async function getStaticPaths() {
   const work = await getCollection('work', ({ data }) => !data.draft);
@@ -19,6 +20,8 @@ const { Content } = await render(entry);
 const allWork = (await getCollection('work', ({ data: item }) => !item.draft)).sort((a, b) => a.data.order - b.data.order);
 const currentIndex = allWork.findIndex((item) => item.id === entry.id);
 const related = allWork.find((item) => item.id === RELATED_WORK[entry.id]);
+// Notes that draw on this case study (blog frontmatter `related`), newest first.
+const notes = (await getPosts()).filter((post) => post.data.related.includes(entry.id));
 let next = allWork[(currentIndex + 1) % allWork.length];
 if (related && next.id === related.id) next = allWork[(currentIndex + 2) % allWork.length];
 
@@ -159,6 +162,19 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
           <span>{related.data.title}</span>
           <ArrowUpRight size={16} />
         </a>
+      </section>
+    )}
+
+    {notes.length > 0 && (
+      <section class="more-work shell case-services" aria-labelledby="case-notes-title" data-reveal>
+        <p class="mono-label" id="case-notes-title">{notes.length > 1 ? 'Related notes' : 'Related note'}</p>
+        {notes.map((post) => (
+          <a class="more-work-row case-service-row" href={`/blog/${post.id}`}>
+            <strong>{post.data.title}</strong>
+            <span>{post.data.description}</span>
+            <ArrowUpRight size={16} />
+          </a>
+        ))}
       </section>
     )}
 

@@ -19,7 +19,7 @@ challenge: >-
 architecture: >-
   A custom CRM in Flask, React and PostgreSQL. A sync that brings new LEAP records in every 15 minutes. An AI phone agent on VAPI that checks each rep's live calendar and books into the CRM. A neighbor postcard system with AI "after" images. A website chatbot and an MCP server for AI agents. A delivery pipeline where each change is gated on tests, reviewed by Claude and rolled back automatically if it fails.
 outcome: >-
-  The migration finished with 0 errors. The postcard system has taken 1,814 orders for 611 houses. The pipeline has shipped more than 300 changes, each gated on 4,100+ automated tests.
+  The migration finished with 0 errors. In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59. The postcard system has taken 1,814 orders for 611 houses. The pipeline has shipped more than 300 changes, each gated on 4,100+ automated tests.
 metrics:
   - { label: Contacts migrated, value: "2,479" }
   - { label: Jobs migrated, value: "2,704" }
@@ -31,6 +31,7 @@ cover: ../../assets/work/capitol/00-cover-diagram.png
 coverAlt: "Diagram of the LEAP migration: 2,479 contacts and 2,704 jobs moved into a custom CRM with 0 errors, new records pulled every 15 minutes"
 coverCaption: Migration diagram · Project figures
 kind: migration
+updated: 2026-12-09
 featured: true
 links:
   - { label: Call the live phone agent, href: "tel:+12408203353" }

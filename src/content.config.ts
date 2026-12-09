@@ -70,6 +70,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     // Slugs of case studies in src/content/work that the post draws on.
     related: z.array(z.string()).default([]),
+    // Emit FAQPage from the post's own "## ...?" sections (question = heading, answer = the text under it).
+    faq: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
