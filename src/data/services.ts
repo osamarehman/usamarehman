@@ -40,6 +40,8 @@ export interface ServicePage {
   pricing?: boolean;
   /** Line shown above the two plans, for pages whose own service is priced differently (migrations). */
   pricingLead?: string;
+  /** Replaces PRICING_NOTE under the plans on this page. */
+  pricingNote?: string;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
   offers?: { name: string; price: string; description: string; monthly?: string }[];
   /** One result line appended to this service's entry in /llms.txt. */
@@ -447,11 +449,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What do you migrate to?',
-        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. When you move to a custom CRM, importing your data from the tools you use now is free on both plans.',
+        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. The migration is free either way.',
       },
       {
         q: 'What does a migration cost?',
-        a: 'You pay for the system your data moves into, on one of two plans: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once. Importing your data from the tools you use now is included at no extra cost.',
+        a: 'Nothing. The migration itself is free, with or without a new build. If your data moves into a system I build, you pay for that system on one of two plans: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once.',
       },
     ],
     related: [
@@ -461,9 +463,13 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: 'LEAP CRM alternatives', href: '/blog/leap-crm-alternatives', note: 'How the LEAP move worked' },
     ],
     pricing: true,
-    pricingLead: 'Importing your data from the tools you use now is free on both plans.',
-    offers: OFFERS.map((offer) => ({ ...offer, description: `${offer.description} Importing data from the tools the client uses now is free.` })),
-    result: 'Importing your data is free on both plans.',
+    pricingLead: 'The migration itself is free, with or without a new build. If your data moves into a system I build, that system runs on one of these two plans.',
+    pricingNote: 'Both plans are set up and running within 30 days. On both, AI usage is billed to you directly by your AI provider.',
+    offers: [
+      { name: 'Data migration', price: '0', description: 'The migration itself is free, with or without a new build.' },
+      ...OFFERS,
+    ],
+    result: 'The migration itself is free, with or without a new build.',
   },
   {
     slug: 'your-own-server',
