@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
 Facts:
 - 30+ clients since 2022, mainly roofing and construction, gyms and coaching, and M&A.
 - Upwork: Top Rated Plus, 100% Job Success, 47 contracts, 4,560 hours, since 2022.
-- Builds in ordinary code in a repo the client owns. No n8n, Zapier or Make in new builds. Typical hosting is one server in the client's own cloud account, about $25 a month, with encrypted backups and a runbook.
+- Builds in ordinary code in a repo the client owns. No n8n, Zapier or Make in new builds. Hosting is one server in the client's own cloud account, included in the monthly fee, with encrypted backups and a runbook. AI usage is billed to the client by their AI provider. Custom CRM pricing: $999 setup, then $149 a month.
 - Works US and Australian business hours.
 - To start a project: send the workflow that costs the most hours through the contact form at ${SITE.url}/#contact or email ${SITE.email}.
 

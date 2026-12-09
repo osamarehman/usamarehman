@@ -97,7 +97,7 @@ export const SERVICES = [
     index: '08',
     title: 'Your own server',
     category: 'faster',
-    description: 'One server in your own cloud account, about $25 a month, with encrypted backups and a runbook.',
+    description: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a runbook.',
     note: 'Hosting providers moved in an 18-minute cutover.',
     art: 'server',
   },
