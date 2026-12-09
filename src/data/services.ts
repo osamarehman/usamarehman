@@ -37,7 +37,7 @@ export interface ServicePage {
   /** Show the side-by-side pricing block (managed vs own server). */
   pricing?: boolean;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
-  offers?: { name: string; price: string; description: string }[];
+  offers?: { name: string; price: string; description: string; monthly?: string }[];
 }
 
 export interface PricingPlan {
@@ -148,7 +148,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: true,
     offers: [
-      { name: 'Managed', price: '999', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
+      { name: 'Managed', price: '999', monthly: '149', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
       { name: 'Own server', price: '5999', description: '$5,999 once. The client owns the app, the code and the server. 3 months of care included, then $149 a month for care.' },
     ],
     related: [
@@ -424,7 +424,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What do you migrate to?',
-        a: 'To a [custom CRM](/services/custom-crm), or to a system on [your own server](/services/your-own-server).',
+        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account.',
       },
     ],
     related: [
@@ -482,7 +482,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What if you are not around?',
-        a: 'The runbook says how the system runs. On the own-server plan the repo and the server are yours. I also stay on. Capitol Improvements kept me for three years.',
+        a: 'The runbook says how the system runs. On the own-server plan the repo and the server are yours. On the managed plan you get a full export of your data if you leave. I also stay on. Capitol Improvements kept me for three years.',
       },
     ],
     pricing: true,
