@@ -90,11 +90,15 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run and who owns it?',
-        a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. That server costs about $25 a month and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
+        a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. The server is included in the monthly fee and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
         q: 'How long does it take to set up?',
         a: 'Within 30 days. Everything is set up and running on your own server in that time.',
+      },
+      {
+        q: 'What does a custom CRM cost?',
+        a: '$999 once for the setup, then $149 a month. The monthly fee includes the server it runs on, so there is no separate hosting bill. The only other cost is AI usage, which your AI provider bills to you directly.',
       },
       {
         q: 'How are changes shipped after launch?',
@@ -148,6 +152,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: 'Can you set up an AI receptionist for tradies in Australia?',
         a: 'Yes. I build it the same way: an Australian phone number, your hours in your own time zone, and bookings into your calendar or CRM. I already work Australian hours for clients in Perth, such as [Atrium Homes](/work/atrium-homes) and [Transformula](/work/transformula).',
+      },
+      {
+        q: 'How do you know it works?',
+        a: "I read the calls. When I analysed the live agent's real calls, 9 of 29 conversations ended in a booking. That analysis is what I rebuilt the agent from.",
       },
       {
         q: 'Can I try it?',
