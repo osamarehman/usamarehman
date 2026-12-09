@@ -23,6 +23,17 @@
 .service-fit > div > p:last-child { margin-top: 16px; max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.75; }
 
 .service-process { padding-block: 70px 10px; }
+
+.service-pricing { padding-block: 70px 10px; }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--line); }
+.pricing-plan { display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--surface); }
+.pricing-price { display: flex; flex-direction: column; gap: 10px; }
+.pricing-price strong { font-family: 'Instrument Serif', serif; font-size: clamp(40px, 4.5vw, 60px); font-weight: 400; letter-spacing: -0.025em; line-height: 1; }
+.pricing-price span { color: var(--muted); font-size: 15px; }
+.service-pricing h2 { text-wrap: balance; }
+.pricing-plan ul { text-wrap: pretty; display: grid; gap: 10px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.pricing-plan .button { align-self: flex-start; margin-top: auto; }
+.pricing-note { margin-top: 16px; color: var(--muted); font-size: 14px; }
 .service-section-head { margin-bottom: 44px; }
 .service-section-head h2 { max-width: 22ch; margin-top: 14px; font-family: 'Instrument Serif', serif; font-size: clamp(33px, 3.5vw, 48px); font-weight: 400; letter-spacing: -0.025em; line-height: 1.08; }
 
@@ -46,6 +57,8 @@
 
 @media (max-width: 760px) {
   .service-fit { grid-template-columns: 1fr; padding-block: 60px 10px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-plan { padding: 24px 20px; }
   .service-proof > a, .service-proof > div { min-height: 110px; padding: 18px; border-bottom: 1px solid var(--line); }
   .service-proof > a:nth-child(2n), .service-proof > div:nth-child(2n) { border-right: 0; }
   .service-proof > a:first-child, .service-proof > div:first-child { padding-left: 18px; }

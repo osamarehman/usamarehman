@@ -97,7 +97,7 @@ export const SERVICES = [
     index: '08',
     title: 'Your own server',
     category: 'faster',
-    description: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a runbook.',
+    description: 'One server per system, with encrypted backups and a runbook. Managed by me, or yours outright.',
     note: 'Hosting providers moved in an 18-minute cutover.',
     art: 'server',
   },

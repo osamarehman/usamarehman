@@ -34,7 +34,41 @@ export interface ServicePage {
   whoNotFor: string;
   questions: ServiceQuestion[];
   related: { label: string; href: string; note: string }[];
+  /** Show the side-by-side pricing block (managed vs own server). */
+  pricing?: boolean;
 }
+
+export interface PricingPlan {
+  name: string;
+  price: string;
+  then: string;
+  points: string[];
+}
+
+// Custom CRM pricing, set by Usama on 8 and 9 Dec 2026.
+export const PRICING: PricingPlan[] = [
+  {
+    name: 'Managed',
+    price: '$999',
+    then: 'setup, then $149 a month',
+    points: [
+      'I host it, run it and keep it updated.',
+      'The server is included in the monthly fee. No separate hosting bill.',
+    ],
+  },
+  {
+    name: 'Own server',
+    price: '$5,999',
+    then: 'once, then $149 a month for care',
+    points: [
+      'You own the app, the code and the server.',
+      'The server sits in your own cloud account. You pay your provider directly.',
+      'The first 3 months of care are included. Care covers updates, monitoring and fixes.',
+    ],
+  },
+];
+
+export const PRICING_NOTE = 'Both plans are set up and running within 30 days. On both, AI usage is billed to you directly by your AI provider.';
 
 export const NOT_FOR_LINE = "If a cheap off-the-shelf tool already does the job, buy the tool. I'll tell you that on the first call.";
 
@@ -64,7 +98,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: 'Custom CRM for roofing companies and contractors',
     serviceType: 'Custom CRM development',
     answer:
-      'I build custom CRMs for businesses that have outgrown an off-the-shelf CRM. Each one follows the steps your team actually does, brings your old data across and runs on a server in your own cloud account. For Capitol Improvements, a roofing and exteriors company in Maryland, I built one with trade estimating, an in-home sales deck and e-signature, and moved 2,479 contacts and 2,704 jobs from LEAP with 0 errors.',
+      'I build custom CRMs for businesses that have outgrown an off-the-shelf CRM. Each one follows the steps your team actually does, brings your old data across and runs on its own server. For Capitol Improvements, a roofing and exteriors company in Maryland, I built one with trade estimating, an in-home sales deck and e-signature, and moved 2,479 contacts and 2,704 jobs from LEAP with 0 errors.',
     proof: [
       { value: '2,479', label: 'contacts moved from LEAP', client: 'Capitol Improvements', href: CI },
       { value: '2,704', label: 'jobs moved from LEAP, 0 errors', client: 'Capitol Improvements', href: CI },
@@ -90,7 +124,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run and who owns it?',
-        a: "You do. It's ordinary code in a repo you own, on one server in your own cloud account. The server is included in the monthly fee and comes with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
+        a: "It depends on the plan. On the managed plan I host and run it for you, and the server is included in the monthly fee. On the own-server plan you own the app, the code and the server, which sits in your own cloud account. Both come with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
         q: 'How long does it take to set up?',
@@ -98,7 +132,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does a custom CRM cost?',
-        a: '$999 once for the setup, then $149 a month. The monthly fee includes the server it runs on, so there is no separate hosting bill. The only other cost is AI usage, which your AI provider bills to you directly.',
+        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app and the server are yours. It includes 3 months of care, then care is $149 a month. On both plans AI usage is billed to you directly by your AI provider.',
       },
       {
         q: 'How are changes shipped after launch?',
@@ -109,6 +143,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'I do. I build it, deploy it and keep running it. Capitol Improvements kept me for three years.',
       },
     ],
+    pricing: true,
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The roofing CRM and the LEAP migration' },
       { label: 'Runova CRM', href: '/work/runova-crm', note: 'My own CRM product for home-improvement contractors' },
@@ -220,7 +255,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does member data live?',
-        a: 'On a server in your own cloud account. More on [running it on your own server](/services/your-own-server).',
+        a: 'On its own server, either managed by me or in your own cloud account. More on [running it on your own server](/services/your-own-server).',
       },
     ],
     related: [
@@ -325,7 +360,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does the replacement run on?',
-        a: 'Python (FastAPI or Flask) or TypeScript, PostgreSQL and Docker Compose, on one server in your own cloud account, included in the monthly fee. More on [running it on your own server](/services/your-own-server).',
+        a: 'Python (FastAPI or Flask) or TypeScript, PostgreSQL and Docker Compose, on one server, managed by me or in your own cloud account. More on [running it on your own server](/services/your-own-server).',
       },
       {
         q: 'How do you know nothing broke in the move?',
@@ -395,16 +430,16 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'your-own-server',
     name: 'Your own server',
-    short: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a runbook.',
+    short: 'One server per system, with encrypted backups and a runbook. Managed by me, or yours outright.',
     headline: 'Hosting providers moved in an 18-minute cutover',
     title: 'Self-hosted CRM and apps on a server you own | Usama Rehman',
-    description: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a written runbook. Hosting moved in an 18-minute cutover.',
+    description: 'Your system on its own server, managed by me or in your own cloud account, with encrypted backups and a written runbook. Hosting moved in an 18-minute cutover.',
     h1: 'Your systems on a server you own',
     serviceType: 'Self-hosted deployment and operations',
     answer:
-      'Everything I build runs on one server in your own cloud account, with encrypted backups and a written runbook. The server is included in the monthly fee, so there is no separate hosting bill. The code is ordinary code in a repo you own. I set it up, deploy to it and keep running it.',
+      'Everything I build runs on its own server, with encrypted backups and a written runbook. There are two ways to have it. On the managed plan I host it, and the server is included in the monthly fee. On the own-server plan you buy it outright, and the app, the code and the server sit in your own accounts. Either way I set it up, deploy to it and keep running it.',
     proof: [
-      { value: 'Included', label: 'server cost, in the monthly fee', client: 'Every build' },
+      { value: '$5,999', label: 'to own the app and the server outright', client: 'Custom CRM' },
       { value: '18-minute', label: 'cutover between hosting providers', client: 'Capitol Improvements', href: CI },
       { value: '18', label: 'containers in production', client: 'Capitol Improvements', href: CI },
       { value: 'Nightly', label: 'backups on the client server', client: 'Atrium Homes', href: AH },
@@ -416,15 +451,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'What does "a server you own" mean?',
-        a: 'The server sits in your own cloud account. The code sits in a repo you own. The data stays with you.',
+        a: 'On the own-server plan the server sits in your own cloud account. The code sits in a repo you own. The data stays with you.',
       },
       {
         q: 'What does it cost to run?',
-        a: 'The server is included in the monthly fee, so there is no separate hosting bill. The only other cost is AI usage, which your AI provider bills to you directly. For a custom CRM the fee is $149 a month after a $999 setup.',
+        a: 'On the managed plan the server is included in the monthly fee, so there is no separate hosting bill. On the own-server plan you pay your provider directly. On both, AI usage is billed to you by your AI provider. For a custom CRM, managed is $999 setup, then $149 a month. Owning it outright is $5,999 once with 3 months of care included, then $149 a month for care.',
       },
       {
         q: 'Which hosting provider do you use?',
-        a: "Whichever you choose. The account is yours, so the server can sit at Hetzner, Contabo or any provider that gives you a Linux server. I set it up there the same way.",
+        a: "Whichever you choose. On the own-server plan the account is yours, so the server can sit at Hetzner, Contabo or any provider that gives you a Linux server. I set it up there the same way.",
       },
       {
         q: 'What happens if it breaks or a deploy goes wrong?',
@@ -443,6 +478,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'The runbook says how the system runs, and the repo and the server are yours. I also stay on. Capitol Improvements kept me for three years.',
       },
     ],
+    pricing: true,
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The 18-minute cutover, 18 containers' },
       { label: 'Atrium Homes', href: AH, note: 'Nightly backups and a rollback drill' },
