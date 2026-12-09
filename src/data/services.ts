@@ -324,7 +324,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does the replacement run on?',
-        a: 'Python (FastAPI or Flask) or TypeScript, PostgreSQL and Docker Compose, on one server in your own cloud account for about $25 a month. More on [running it on your own server](/services/your-own-server).',
+        a: 'Python (FastAPI or Flask) or TypeScript, PostgreSQL and Docker Compose, on one server in your own cloud account, included in the monthly fee. More on [running it on your own server](/services/your-own-server).',
       },
       {
         q: 'How do you know nothing broke in the move?',
@@ -393,16 +393,16 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'your-own-server',
     name: 'Your own server',
-    short: 'One server in your own cloud account, about $25 a month, with encrypted backups and a runbook.',
+    short: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a runbook.',
     headline: 'Hosting providers moved in an 18-minute cutover',
     title: 'Self-hosted CRM and apps on a server you own | Usama Rehman',
-    description: 'One server in your own cloud account, about $25 a month, with encrypted backups and a written runbook. Hosting moved in an 18-minute cutover.',
+    description: 'One server in your own cloud account, included in the monthly fee, with encrypted backups and a written runbook. Hosting moved in an 18-minute cutover.',
     h1: 'Your systems on a server you own',
     serviceType: 'Self-hosted deployment and operations',
     answer:
-      'Everything I build runs on one server in your own cloud account, about $25 a month, with encrypted backups and a written runbook. The code is ordinary code in a repo you own. I set it up, deploy to it and keep running it.',
+      'Everything I build runs on one server in your own cloud account, with encrypted backups and a written runbook. The server is included in the monthly fee, so there is no separate hosting bill. The code is ordinary code in a repo you own. I set it up, deploy to it and keep running it.',
     proof: [
-      { value: 'About $25', label: 'a month for the server', client: 'Every build' },
+      { value: 'Included', label: 'server cost, in the monthly fee', client: 'Every build' },
       { value: '18-minute', label: 'cutover between hosting providers', client: 'Capitol Improvements', href: CI },
       { value: '18', label: 'containers in production', client: 'Capitol Improvements', href: CI },
       { value: 'Nightly', label: 'backups on the client server', client: 'Atrium Homes', href: AH },
@@ -418,7 +418,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does it cost to run?',
-        a: "About $25 a month for the server. That's the hosting cost, not the cost of the build.",
+        a: 'The server is included in the monthly fee, so there is no separate hosting bill. The only other cost is AI usage, which your AI provider bills to you directly. For a custom CRM the fee is $149 a month after a $999 setup.',
       },
       {
         q: 'Which hosting provider do you use?',
