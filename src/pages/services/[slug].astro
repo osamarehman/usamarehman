@@ -36,7 +36,19 @@ const schema = [
             name: offer.name,
             price: offer.price,
             priceCurrency: 'USD',
+            url: pageUrl,
             description: offer.description,
+            ...(offer.monthly
+              ? {
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    price: offer.monthly,
+                    priceCurrency: 'USD',
+                    unitCode: 'MON',
+                    referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+                  },
+                }
+              : {}),
           })),
         }
       : {}),

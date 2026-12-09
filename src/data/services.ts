@@ -3,7 +3,7 @@
 // Answers may hold internal links written as [text](/path). They render as <a> on the page and as
 // plain text in the FAQPage structured data.
 
-export const SERVICES_UPDATED = '2026-12-08';
+export const SERVICES_UPDATED = '2026-12-09';
 
 export interface ProofItem {
   value: string;
@@ -37,7 +37,7 @@ export interface ServicePage {
   /** Show the side-by-side pricing block (managed vs own server). */
   pricing?: boolean;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
-  offers?: { name: string; price: string; description: string }[];
+  offers?: { name: string; price: string; description: string; monthly?: string }[];
 }
 
 export interface PricingPlan {
@@ -55,7 +55,7 @@ export const PRICING: PricingPlan[] = [
     then: 'setup, then $149 a month',
     points: [
       'I host it, run it and keep it updated.',
-      'The code stays with me. To own it, choose Own server.',
+      'The code stays with me. If you leave, you get a full export of your data.',
       'The server is included in the monthly fee. No separate hosting bill.',
     ],
   },
@@ -71,7 +71,7 @@ export const PRICING: PricingPlan[] = [
   },
 ];
 
-export const PRICING_NOTE = 'Both plans are set up and running within 30 days. On both, AI usage is billed to you directly by your AI provider.';
+export const PRICING_NOTE = 'Both plans are set up and running within 30 days. Importing your data from the tools you use now is free. On both, AI usage is billed to you directly by your AI provider.';
 
 export const NOT_FOR_LINE = "If a cheap off-the-shelf tool already does the job, buy the tool. I'll tell you that on the first call.";
 
@@ -127,7 +127,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'Where does it run and who owns it?',
-        a: "It depends on the plan. On the managed plan I host and run it for you, the server is included in the monthly fee and the code stays with me. On the own-server plan you own the app, the code and the server, which sits in your own cloud account. Both come with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
+        a: "It depends on the plan. On the managed plan I host and run it for you, the server is included in the monthly fee and the code stays with me. If you leave, you get a full export of your data. On the own-server plan you own the app, the code and the server, which sits in your own cloud account. Both come with encrypted backups and a written runbook. More on [running it on your own server](/services/your-own-server).",
       },
       {
         q: 'How long does it take to set up?',
@@ -148,7 +148,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: true,
     offers: [
-      { name: 'Managed', price: '999', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
+      { name: 'Managed', price: '999', monthly: '149', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
       { name: 'Own server', price: '5999', description: '$5,999 once. The client owns the app, the code and the server. 3 months of care included, then $149 a month for care.' },
     ],
     related: [
@@ -424,7 +424,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What do you migrate to?',
-        a: 'To a [custom CRM](/services/custom-crm), or to a system on [your own server](/services/your-own-server).',
+        a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account.',
       },
     ],
     related: [
@@ -458,7 +458,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     questions: [
       {
         q: 'What does "a server you own" mean?',
-        a: 'On the own-server plan the server sits in your own cloud account. The code sits in a repo you own. The data stays with you. On the managed plan I host the server and keep the code.',
+        a: 'On the own-server plan the server sits in your own cloud account. The code sits in a repo you own. The data stays with you. On the managed plan I host the server and keep the code, and you get a full export of your data if you leave.',
       },
       {
         q: 'What does it cost to run?',
@@ -482,7 +482,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What if you are not around?',
-        a: 'The runbook says how the system runs. On the own-server plan the repo and the server are yours. I also stay on. Capitol Improvements kept me for three years.',
+        a: 'The runbook says how the system runs. On the own-server plan the repo and the server are yours. On the managed plan you get a full export of your data if you leave. I also stay on. Capitol Improvements kept me for three years.',
       },
     ],
     pricing: true,
