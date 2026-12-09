@@ -36,6 +36,8 @@ export interface ServicePage {
   related: { label: string; href: string; note: string }[];
   /** Show the side-by-side pricing block (managed vs own server). */
   pricing?: boolean;
+  /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
+  offers?: { name: string; price: string; description: string }[];
 }
 
 export interface PricingPlan {
@@ -128,7 +130,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'How long does it take to set up?',
-        a: 'Within 30 days. Everything is set up and running on your own server in that time.',
+        a: 'Within 30 days, on both plans. Everything is set up and running in that time.',
       },
       {
         q: 'What does a custom CRM cost?',
@@ -144,6 +146,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     pricing: true,
+    offers: [
+      { name: 'Managed', price: '999', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
+      { name: 'Own server', price: '5999', description: '$5,999 once. The client owns the app, the code and the server. 3 months of care included, then $149 a month for care.' },
+    ],
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The roofing CRM and the LEAP migration' },
       { label: 'Runova CRM', href: '/work/runova-crm', note: 'My own CRM product for home-improvement contractors' },

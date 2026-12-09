@@ -124,8 +124,8 @@ export const PROCESS = [
   },
   {
     index: '03',
-    title: 'Build on your server',
-    description: "The system goes onto one server in your own cloud account, with backups and a runbook.",
+    title: 'Build on its own server',
+    description: "The system goes onto one server, managed by me or in your own cloud account, with backups and a runbook.",
   },
   {
     index: '04',
