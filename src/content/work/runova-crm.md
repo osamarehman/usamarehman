@@ -65,4 +65,5 @@ category: product
 status: My own product · Demo data
 links:
   - { label: Open the public demo, href: "https://crm.runova.dev" }
+updated: 2026-12-09
 ---

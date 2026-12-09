@@ -69,6 +69,7 @@ gallery:
 links:
   - { label: Open the app, href: "https://hex-calc.vercel.app" }
 kind: configurator
+updated: 2026-12-09
 ---
 
 ## What does the configurator do?

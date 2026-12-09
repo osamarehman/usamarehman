@@ -53,7 +53,7 @@ export interface PricingPlan {
   points: string[];
 }
 
-// Custom CRM pricing, set by Usama on 8 and 9 Dec 2026.
+// Pricing for every build (CRMs, phone agents, portals, automations), set by Usama on 8 and 9 Dec 2026.
 export const PRICING: PricingPlan[] = [
   {
     name: 'Managed',
@@ -68,16 +68,21 @@ export const PRICING: PricingPlan[] = [
   {
     name: 'Own server',
     price: '$5,999',
-    then: 'once, then $149 a month for care',
+    then: 'once, 3 months of care included',
     points: [
       'You own the app, the code and the server.',
       'The server sits in your own cloud account. You pay your provider directly.',
-      'The first 3 months of care are included. Care covers updates, monitoring and fixes.',
+      'After 3 months, care is optional at $149 a month. It covers updates, monitoring and fixes.',
     ],
   },
 ];
 
 export const PRICING_NOTE = 'Both plans are set up and running within 30 days. Importing your data from the tools you use now is free. On both, AI usage is billed to you directly by your AI provider.';
+
+export const OFFERS = [
+  { name: 'Managed', price: '999', monthly: '149', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
+  { name: 'Own server', price: '5999', description: '$5,999 once. The client owns the app, the code and the server. 3 months of care included, then optional care at $149 a month.' },
+];
 
 export const NOT_FOR_LINE = "If a cheap off-the-shelf tool already does the job, buy the tool. I'll tell you that on the first call.";
 
@@ -141,7 +146,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does a custom CRM cost?',
-        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app and the server are yours. It includes 3 months of care, then care is $149 a month. On both plans AI usage is billed to you directly by your AI provider.',
+        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app and the server are yours. It includes 3 months of care. After that, care is optional at $149 a month. On both plans AI usage is billed to you directly by your AI provider. The same two plans apply to AI phone agents and automations.',
       },
       {
         q: 'How are changes shipped after launch?',
@@ -153,10 +158,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     pricing: true,
-    offers: [
-      { name: 'Managed', price: '999', monthly: '149', description: '$999 setup, then $149 a month. Hosted and run by Usama Rehman, server included.' },
-      { name: 'Own server', price: '5999', description: '$5,999 once. The client owns the app, the code and the server. 3 months of care included, then $149 a month for care.' },
-    ],
+    offers: OFFERS,
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The roofing CRM and the LEAP migration' },
       { label: 'Runova CRM', href: '/work/runova-crm', note: 'My own CRM product for home-improvement contractors' },
@@ -219,7 +221,13 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'Who runs it after launch?',
         a: 'I do. I build it, deploy it and keep running it.',
       },
+      {
+        q: 'What does an AI phone agent cost?',
+        a: 'The same two plans as everything I build. Managed is $999 setup, then $149 a month, with the server included. Own server is $5,999 once with 3 months of care included, then care is optional at $149 a month. Call and AI usage is billed to you by the voice and AI providers. For Capitol Improvements, 13 days of live calls cost $18.59 in total.',
+      },
     ],
+    pricing: true,
+    offers: OFFERS,
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The phone agent in production' },
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'The CRM it books into' },
@@ -272,6 +280,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'On its own server, either managed by me or in your own cloud account. More on [running it on your own server](/services/your-own-server).',
       },
     ],
+    pricing: true,
+    offers: OFFERS,
     related: [
       { label: 'Transformula and Chasing Better 247', href: TF, note: 'The portals, with screenshots' },
       { label: 'Replace n8n with code', href: '/services/replace-n8n-with-code', note: 'No-code workflows rebuilt as services' },
@@ -329,6 +339,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'On its own server, with nightly backups, managed by me or in your own cloud account. More on [running it on your own server](/services/your-own-server).',
       },
     ],
+    pricing: true,
+    offers: OFFERS,
     related: [
       { label: 'Atrium Homes', href: AH, note: 'The Excel tracker turned job tracker' },
       { label: 'Your own server', href: '/services/your-own-server', note: 'Where it runs' },
@@ -385,6 +397,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'No n8n, Zapier or Make in new builds. New work is ordinary code. On the own-server plan the repo is yours.',
       },
     ],
+    pricing: true,
+    offers: OFFERS,
     related: [
       { label: 'Transformula and Chasing Better 247', href: TF, note: 'Four n8n workflows replaced' },
       { label: 'LunoMotion', href: LM, note: '11 n8n workflows rebuilt as one application' },
@@ -469,7 +483,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: 'What does it cost to run?',
-        a: 'On the managed plan the server is included in the monthly fee, so there is no separate hosting bill. On the own-server plan you pay your provider directly. On both, AI usage is billed to you by your AI provider. For a custom CRM, managed is $999 setup, then $149 a month. Owning it outright is $5,999 once with 3 months of care included, then $149 a month for care.',
+        a: 'On the managed plan the server is included in the monthly fee, so there is no separate hosting bill. On the own-server plan you pay your provider directly. On both, AI usage is billed to you by your AI provider. For any build, managed is $999 setup, then $149 a month. Owning it outright is $5,999 once with 3 months of care included. After that, care is optional at $149 a month.',
       },
       {
         q: 'Which hosting provider do you use?',
@@ -493,6 +507,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     pricing: true,
+    offers: OFFERS,
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The 18-minute cutover, 18 containers' },
       { label: 'Atrium Homes', href: AH, note: 'Nightly backups and a rollback drill' },

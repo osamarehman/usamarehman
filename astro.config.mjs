@@ -22,6 +22,17 @@ const postDates = Object.fromEntries(
 );
 const newestPost = Object.values(postDates).sort().at(-1);
 
+// lastmod for each case study from its front matter `updated` (last content change, never the build date).
+// /work takes the newest. Files without `updated` get no lastmod rather than a guessed one.
+const workDir = './src/content/work';
+const workDates = Object.fromEntries(
+  readdirSync(workDir)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => [`/work/${file.replace(/\.md$/, '')}`, readFileSync(`${workDir}/${file}`, 'utf8').match(/^updated:\s*(\S+)/m)?.[1]])
+    .filter(([, date]) => date),
+);
+const newestWork = Object.values(workDates).sort().at(-1);
+
 // Last content change of the home page and the service pages, kept in src/data next to the copy.
 const HOME_UPDATED = readFileSync('./src/data/site.ts', 'utf8').match(/HOME_UPDATED = '([\d-]+)'/)[1];
 const servicesSrc = readFileSync('./src/data/services.ts', 'utf8');
@@ -44,13 +55,15 @@ export default defineConfig({
     sitemap({
       // Keep /blog out of the sitemap until the first post is published (fix 19).
       filter: (page) => hasPosts || !/\/blog\/?$/.test(page),
-      // lastmod for home, /services and each service page from the dates in src/data, posts from front matter.
+      // lastmod for home, /services and each service page from the dates in src/data, posts and case studies from front matter.
       serialize(item) {
         const path = new URL(item.url).pathname;
         if (path === '/') item.lastmod = HOME_UPDATED;
         if (/^\/services(\/|$)/.test(path)) item.lastmod = serviceDates[path] ?? SERVICES_UPDATED;
         if (postDates[path]) item.lastmod = postDates[path];
         if (path === '/blog' && newestPost) item.lastmod = newestPost;
+        if (workDates[path]) item.lastmod = workDates[path];
+        if (path === '/work' && newestWork) item.lastmod = newestWork;
         return item;
       },
     }),

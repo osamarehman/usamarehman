@@ -27,7 +27,8 @@ const work = defineCollection({
       // Meta description. Main number first, under about 155 characters. Falls back to summary.
       description: z.string().max(160).optional(),
       // Dates for Article structured data. The case studies went up with the Astro rebuild
-      // on 2026-11-16 and were last revised on 2026-12-08. Set either in a file to override.
+      // on 2026-11-16. Set `updated` in each file to the date of its last content change:
+      // it feeds Article dateModified and the sitemap lastmod.
       published: z.coerce.date().default(new Date('2026-11-16T00:00:00Z')),
       updated: z.coerce.date().default(new Date('2026-12-08T00:00:00Z')),
       challenge: z.string().optional(),
