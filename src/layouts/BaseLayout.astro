@@ -220,11 +220,7 @@ const socialImage = new URL(image ?? (hasOg ? ogFile : '/profile.png'), Astro.si
         counterElements.forEach((element) => counterObserver.observe(element));
       };
 
-      if (document.body.classList.contains('intro-active')) {
-        window.addEventListener('portfolio:intro-complete', initializeReveals, { once: true });
-      } else {
-        initializeReveals();
-      }
+      initializeReveals();
 
       if (!reducedMotion.matches && window.matchMedia('(hover: hover)').matches) {
         document.querySelectorAll('[data-spotlight]').forEach((card) => {

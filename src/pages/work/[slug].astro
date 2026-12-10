@@ -178,6 +178,11 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
       </section>
     )}
 
+    <nav class="next-project case-cta shell" aria-label="Start a project" data-reveal>
+      <span class="mono-label">Need something like this</span>
+      <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+    </nav>
+
     <nav class="next-project shell" aria-label="Next project" data-reveal>
       <span class="mono-label">Next project</span>
       <a href={`/work/${next.id}`}><span><small>{next.data.client}</small>{next.data.title}</span><ArrowRight size={30} /></a>

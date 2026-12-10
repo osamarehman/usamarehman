@@ -143,10 +143,6 @@ html.theme-switching::view-transition-new(root) { z-index: 1; }
   70%, 100% { box-shadow: 0 0 0 7px transparent; }
 }
 
-/* 8. Intro: the wordmark lags behind the curtain as it lifts */
-.intro-brand { transition: transform 0.68s var(--ease-out), opacity 0.4s ease; }
-.intro-leaving .intro-brand { opacity: 0; transform: translateY(28vh) scale(0.94); }
-
 /* 9. Scroll-linked image drift, where the browser supports it */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

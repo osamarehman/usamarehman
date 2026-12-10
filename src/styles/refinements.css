@@ -905,123 +905,6 @@ html[data-theme='dark'] .service-plate {
   transition: transform 0.08s linear;
 }
 
-body.intro-active {
-  overflow: hidden;
-}
-
-.intro-preloader {
-  position: fixed;
-  z-index: 200;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(24px, 4vw, 58px);
-  background: #09090b;
-  color: #f1eee8;
-  cursor: pointer;
-  transform: translateY(0);
-  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.intro-preloader[hidden] {
-  display: none;
-}
-
-.intro-preloader.intro-leaving {
-  transform: translateY(-100%);
-}
-
-.intro-topline, .intro-progress-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: #77747c;
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 10px;
-}
-
-.intro-topline button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-}
-
-.intro-topline button:hover {
-  color: var(--accent);
-}
-
-.intro-brand {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: clamp(54px, 10vw, 128px);
-  font-weight: 500;
-  letter-spacing: -0.09em;
-  line-height: 1;
-}
-
-.intro-muted {
-  color: #4f4d54;
-}
-
-.intro-star {
-  color: var(--accent);
-}
-
-.intro-rest {
-  font-family: 'Plus Jakarta Sans Variable', sans-serif;
-  font-weight: 550;
-}
-
-.intro-closing {
-  display: inline-block;
-  opacity: 0;
-  transform: scale(0.65);
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.intro-near-done .intro-closing {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.intro-cursor {
-  width: 4px;
-  height: 0.8em;
-  margin-left: 10px;
-  background: #f1eee8;
-  animation: intro-cursor 0.7s steps(1) infinite;
-}
-
-@keyframes intro-cursor {
-  50% { opacity: 0; }
-}
-
-.intro-progress-wrap {
-  display: grid;
-  gap: 14px;
-}
-
-.intro-progress-track {
-  height: 1px;
-  overflow: hidden;
-  background: #29282d;
-}
-
-.intro-progress-track > span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
 @media (max-width: 760px) {
   .work-screenshot-button {
     padding: 10px;
@@ -1033,14 +916,6 @@ body.intro-active {
 
   .work-viewer {
     padding: 60px 16px;
-  }
-
-  .intro-topline, .intro-progress-meta {
-    font-size: 8px;
-  }
-
-  .intro-progress-meta > span:last-child {
-    display: none;
   }
 }
 
@@ -1285,8 +1160,7 @@ html[data-theme='dark'] .service-plate {
 .service-plate-caption, .image-caption, .product-proof span, .product-card-head, .product-card-bottom small,
 .profile-caption small, .skill-row > span, .phone-demo-top, .footer-time, .colophon,
 .mosaic-caption, .mosaic-sonar-toggle, .work-index-meta, .breadcrumbs, .case-meta dt,
-.case-cover figcaption, .gallery-item > figcaption, .lightbox figcaption, .next-project small,
-.intro-topline, .intro-progress-meta { font-size: 11px; }
+.case-cover figcaption, .gallery-item > figcaption, .lightbox figcaption, .next-project small { font-size: 11px; }
 .brand-copy small, .client-name b { font-size: 10px; }
 .brand-copy { font-size: 13px; }
 .desktop-nav a, .button, .text-link, .footer-links > a, .client-name, .more-work-row > span { font-size: 13px; }
@@ -1376,3 +1250,10 @@ html[data-theme='dark'] .service-plate {
   .workbench-status > span:first-child { display: none; }
   .workbench-status { justify-content: center; }
 }
+
+/* Word spacing: Plus Jakarta Sans has a narrow space, and the tight tracking on
+   headings and buttons made words nearly touch ("Start aproject"). */
+body * { word-spacing: 0.09em; }
+h1, h2, h3, h1 em, h1 > span, h2 em, .button, .text-link, .next-project > a > span, .hero-stat strong, .proof-item strong, .case-metrics strong, .about-statement { word-spacing: 0.12em; }
+.section-heading h2, .contact-heading h2, .page-hero h1, .case-hero h1 { text-wrap: balance; }
+.hero h1, .hero h1 em { word-spacing: 0.08em; }
