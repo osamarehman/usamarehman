@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-09';
+export const HOME_UPDATED = '2026-12-10';
 
 export const SITE = {
   name: 'Usama Rehman',
@@ -9,6 +9,7 @@ export const SITE = {
   email: 'osamarehmanmughal@gmail.com',
   headline: 'I build the systems a business runs on, and I stay on to run them.',
   lead: 'Custom CRMs, AI phone agents and coded automations, built for your business. I host and run them for you, or you own them outright.',
+  audience: 'For roofing, construction, gym and coaching businesses that have outgrown their CRM, billing system or no-code tools.',
   intro: 'I build the CRM, the automations and the AI agents a business runs on, deploy each one on its own server, hosted by me or owned by the client, and stay on to run them. One roofing company in Maryland has kept me for three years.',
   hours: 'I work US and Australian business hours.',
   url: 'https://www.usamarehman.dev',

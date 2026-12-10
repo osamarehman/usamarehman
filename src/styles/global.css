@@ -111,6 +111,7 @@ html[data-theme='dark'] .theme-moon { display: none !important; }
 .hero h1 em { color: var(--accent); font-family: 'Instrument Serif', serif; font-weight: 400; }
 .hero h1 > span { display: block; margin-top: 0.2em; color: var(--muted); font-family: 'Instrument Serif', serif; font-size: 0.84em; font-style: italic; font-weight: 400; letter-spacing: -0.04em; }
 .hero-lead { max-width: 49ch; margin-top: 28px; color: var(--muted); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.7; }
+.hero-audience { max-width: 49ch; margin-top: 12px; color: var(--ink); font-size: 14px; line-height: 1.6; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
 .hero-hours { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-soft); color: var(--muted); font-family: 'JetBrains Mono Variable', monospace; font-size: 9px; letter-spacing: 0.03em; }
 .hero-visual { position: relative; height: clamp(490px, 48vw, 620px); min-height: 490px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: var(--scene); box-shadow: 0 28px 70px rgba(20, 18, 15, 0.12); }
@@ -471,6 +472,7 @@ html[data-theme='dark'] .theme-moon { display: none !important; }
 .lightbox-arrow { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #3c3c42; border-radius: 50%; background: none; color: #fff; }
 .lightbox-arrow:hover, .lightbox-close:hover { border-color: #ff5a1f; color: #ff5a1f; }
 .next-project { padding-bottom: 110px; }
+.next-project.case-cta { padding-bottom: 56px; }
 .next-project > .mono-label { display: block; margin-bottom: 18px; }
 .next-project > a { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .next-project > a > span { font-family: 'Instrument Serif', serif; font-size: clamp(30px, 4vw, 55px); font-style: italic; line-height: 1.05; }
