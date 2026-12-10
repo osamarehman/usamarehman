@@ -1250,3 +1250,10 @@ html[data-theme='dark'] .service-plate {
   .workbench-status > span:first-child { display: none; }
   .workbench-status { justify-content: center; }
 }
+
+/* Word spacing: Plus Jakarta Sans has a narrow space, and the tight tracking on
+   headings and buttons made words nearly touch ("Start aproject"). */
+body * { word-spacing: 0.09em; }
+h1, h2, h3, h1 em, h1 > span, h2 em, .button, .text-link, .next-project > a > span, .hero-stat strong, .proof-item strong, .case-metrics strong, .about-statement { word-spacing: 0.12em; }
+.section-heading h2, .contact-heading h2, .page-hero h1, .case-hero h1 { text-wrap: balance; }
+.hero h1, .hero h1 em { word-spacing: 0.08em; }
