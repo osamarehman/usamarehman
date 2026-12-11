@@ -34,7 +34,7 @@ const schema = [
     description: data.description ?? data.summary,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
-    image: absolute(data.cover?.src ?? '/profile.png'),
+    image: absolute(data.cover?.src ?? `/og/work-${entry.id}.png`),
     datePublished: data.published.toISOString(),
     dateModified: data.updated.toISOString(),
     author: ref(PERSON_ID),
