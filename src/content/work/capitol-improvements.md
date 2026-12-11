@@ -31,7 +31,7 @@ cover: ../../assets/work/capitol/00-cover-diagram.png
 coverAlt: "Diagram of the LEAP migration: 2,479 contacts and 2,704 jobs moved into a custom CRM with 0 errors, new records pulled every 15 minutes"
 coverCaption: Migration diagram · Project figures
 kind: migration
-updated: 2026-12-09
+updated: 2026-12-11
 featured: true
 links:
   - { label: Call the live phone agent, href: "tel:+12408203353" }
@@ -43,3 +43,5 @@ links:
 - 18 containers in production.
 - Hosting providers moved in an 18-minute cutover.
 - New LEAP records sync into the CRM every 15 minutes.
+- Capitol owns its server, the code and everything I built for them.
+- The engagement ended in September 2026. The phone agent I built still takes Capitol's calls.
