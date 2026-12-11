@@ -52,15 +52,15 @@ const schema = [
 </BaseLayout>
 
 <style>
-  .blog-rss { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .blog-rss { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
   .blog-index { padding-bottom: 110px; }
   .blog-empty { padding-block: 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   .blog-card { display: grid; gap: 18px; padding-block: 44px; border-top: 1px solid var(--line); }
   .blog-card:last-child { border-bottom: 1px solid var(--line); }
   .blog-card-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
-  .blog-card-meta > * + *::before { content: '·'; margin-right: 18px; color: var(--accent); }
+  .blog-card-meta > * + *::before { content: '·'; margin-right: 18px; color: var(--accent-text); }
   .blog-card h2 { max-width: 24ch; font-size: clamp(28px, 3.4vw, 46px); font-weight: 540; letter-spacing: -0.04em; line-height: 1.05; transition: color 0.25s ease; }
-  .blog-card:hover h2 { color: var(--accent); }
+  .blog-card:hover h2 { color: var(--accent-text); }
   .blog-card-description { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
-  .blog-card .text-link { color: var(--accent); }
+  .blog-card .text-link { color: var(--accent-text); }
 </style>
