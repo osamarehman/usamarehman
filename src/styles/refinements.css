@@ -83,7 +83,7 @@ body {
 
 .scene-bottomline button:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .scene-mode-switch {
@@ -101,11 +101,11 @@ body {
 }
 
 .scene-mode-switch button span {
-  color: var(--dim);
+  color: var(--muted);
 }
 
 .scene-mode-switch button.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hero-stat strong, .proof-item strong, .case-metrics strong {
@@ -583,7 +583,7 @@ html[data-theme='light'] .hero-experience {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: 'JetBrains Mono Variable', monospace;
   font-size: 8px;
   cursor: pointer;
@@ -1199,7 +1199,7 @@ html[data-theme='dark'] .service-plate {
 .hero-proof { grid-template-columns: repeat(5, 1fr); }
 .hero-proof-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-top: 14px; color: var(--muted); font-family: 'JetBrains Mono Variable', monospace; font-size: 11px; }
 .hero-proof-foot > span { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); }
-.hero-proof-foot a:hover { color: var(--accent); }
+.hero-proof-foot a:hover { color: var(--accent-text); }
 
 /* 7. Dead space */
 .hero { padding-top: clamp(28px, 3.4vw, 48px); }
