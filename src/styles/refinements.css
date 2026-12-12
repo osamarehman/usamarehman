@@ -1257,3 +1257,25 @@ body * { word-spacing: 0.09em; }
 h1, h2, h3, h1 em, h1 > span, h2 em, .button, .text-link, .next-project > a > span, .hero-stat strong, .proof-item strong, .case-metrics strong, .about-statement { word-spacing: 0.12em; }
 .section-heading h2, .contact-heading h2, .page-hero h1, .case-hero h1 { text-wrap: balance; }
 .hero h1, .hero h1 em { word-spacing: 0.08em; }
+
+/* Mobile header: keep "Start a project" in reach on every page once the visitor scrolls.
+   The header is sticky, so a compact button here stays on screen. The arrow goes and the
+   role line under the name goes first, then spacing tightens, and only below 350px does the
+   name give way to the mark, so nothing wraps or scrolls sideways down to 320px. */
+@media (max-width: 760px) {
+  .header-cta { display: inline-flex; padding-inline: 11px; white-space: nowrap; }
+  .header-cta span { display: none; }
+  .header-actions { gap: 7px; }
+}
+@media (max-width: 480px) {
+  .brand-copy small { display: none; }
+}
+@media (max-width: 374px) {
+  .header-inner, .brand { gap: 8px; }
+  .brand-copy { font-size: 12px; }
+  .header-actions { gap: 5px; }
+  .header-cta { padding-inline: 9px; }
+}
+@media (max-width: 349px) {
+  .brand-copy { display: none; }
+}
