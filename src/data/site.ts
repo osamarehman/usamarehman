@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-10';
+export const HOME_UPDATED = '2026-12-12';
 
 export const SITE = {
   name: 'Usama Rehman',
@@ -152,16 +152,18 @@ export const PRODUCTS = [
     index: '03',
     name: 'SureCaller',
     status: 'Closed testing',
-    description: 'An Android caller-ID app, in closed testing on Google Play.',
-    proof: 'Android caller ID.',
+    description: 'An Android caller-ID app. It names unknown callers, blocks spam and alerts your family when a reported scam number calls one of you. The server behind it is open source.',
+    proof: 'Server code public under AGPL-3.0.',
+    code: 'https://github.com/osamarehman/surecaller-server',
     art: 'caller',
   },
   {
     index: '04',
     name: 'Hisaab',
     status: 'In testing',
-    description: 'An expense tracker in testing with a small group of users.',
-    proof: 'Not publicly available yet.',
+    description: 'A household finance app. A family shares one set of books, logs spending, plans budgets and tracks bills and loans, on the web, Android and iOS. Built on Sure, an open source finance app.',
+    proof: 'Open source under AGPL-3.0. Self-hosts with Docker Compose.',
+    code: 'https://github.com/osamarehman/Hisaab',
     art: 'expense',
   },
 ];

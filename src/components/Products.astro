@@ -42,6 +42,7 @@ const { cover } = Astro.props;
         <div class="product-card-head"><span>{product.index}</span><span>{product.status}</span></div>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
+        {product.code && <a class="text-link product-code" href={product.code} target="_blank" rel="noreferrer">Code on GitHub <span aria-hidden="true">→</span></a>}
         <div class="product-card-bottom">
           <small>{product.proof}</small>
           {product.href && <a href={product.href} target="_blank" rel="noreferrer" aria-label={`Open ${product.name}`}><ArrowUpRight size={17} /></a>}
@@ -54,6 +55,7 @@ const { cover } = Astro.props;
 <style>
   /* Three product cards: Runova, SureCaller, Hisaab. */
   .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-code { align-self: flex-start; margin-top: 14px; }
   @media (max-width: 1180px) {
     .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .products-grid > :global(.product-card:first-child) { grid-column: 1 / -1; }
