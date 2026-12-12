@@ -151,10 +151,11 @@ export const PRODUCTS = [
   {
     index: '03',
     name: 'SureCaller',
-    status: 'Closed testing',
+    status: 'On Google Play',
     description: 'An Android caller-ID app. It names unknown callers, blocks spam and alerts your family when a reported scam number calls one of you. The server behind it is open source.',
     proof: 'Server code public under AGPL-3.0.',
     code: 'https://github.com/osamarehman/surecaller-server',
+    href: 'https://play.google.com/store/apps/details?id=com.surecaller.app',
     art: 'caller',
   },
   {
