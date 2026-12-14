@@ -535,7 +535,6 @@ html[data-theme='dark'] .theme-moon { display: none !important; }
 @media (max-width: 760px) {
   .section { padding-block: 82px; }
   .header-inner { min-height: 66px; gap: 12px; }
-  .header-cta { display: none; }
   .brand-copy small { font-size: 7px; }
   .hero { padding-top: 42px; padding-bottom: 60px; }
   .hero h1 { font-size: clamp(46px, 11.5vw, 72px); }
