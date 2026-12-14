@@ -44,8 +44,8 @@ ${clientWork.map(caseLine).join('\n')}
 - [Runova](https://runova.dev): runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.
 ${productWork.map(caseLine).join('\n')}
 - [Runova CRM public demo](https://crm.runova.dev): the live demo of Runova CRM, with demo data.
-- [SureCaller](https://play.google.com/store/apps/details?id=com.surecaller.app): Android caller-ID app on Google Play. Names unknown callers, blocks spam, alerts your family about reported scam numbers. Server code is open source (AGPL-3.0): https://github.com/osamarehman/surecaller-server
-- [Hisaab](https://github.com/osamarehman/Hisaab): open source household finance app (AGPL-3.0), web, Android and iOS, built on Sure.
+- [SureCaller](https://play.google.com/store/apps/details?id=com.surecaller.app): Android caller-ID app, on Google Play in Pakistan only. Names unknown callers, blocks spam, alerts your family about reported scam numbers. Server code is open source (AGPL-3.0): https://github.com/osamarehman/surecaller-server
+- [Hisaab](https://github.com/osamarehman/Hisaab): open source household finance app (AGPL-3.0), web, Android and iOS, built on Sure. In closed testing, not public yet.
 
 ${posts.length ? `## Notes
 
