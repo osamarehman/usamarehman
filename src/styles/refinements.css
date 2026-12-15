@@ -1279,3 +1279,78 @@ h1, h2, h3, h1 em, h1 > span, h2 em, .button, .text-link, .next-project > a > sp
 @media (max-width: 349px) {
   .brand-copy { display: none; }
 }
+
+/* Compact service cards on phones: thumbnail beside the copy, proof line below. */
+@media (max-width: 760px) {
+  .services-grid .service-card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    padding: 20px 18px 18px;
+  }
+
+  .services-grid .service-visual {
+    display: contents;
+  }
+
+  .services-grid .service-figure,
+  .services-grid .sonar-core,
+  .services-grid .sonar-ring {
+    display: none;
+  }
+
+  .services-grid .service-art-button {
+    grid-column: 1;
+    grid-row: 1;
+    height: 104px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-image: radial-gradient(var(--grid-dot) 0.75px, transparent 0.75px);
+    background-size: 12px 12px;
+  }
+
+  .services-grid .service-artwork {
+    height: 104px;
+  }
+
+  .services-grid .service-artwork .service-art {
+    height: 96px;
+  }
+
+  .services-grid .service-copy {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    padding: 0;
+    border-top: 0;
+    background: transparent;
+  }
+
+  .services-grid .service-copy h3 {
+    margin-top: 8px;
+  }
+
+  .services-grid .service-note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 16px 0 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .services-grid .service-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .services-grid .service-art-button,
+  .services-grid .service-artwork {
+    height: 80px;
+  }
+
+  .services-grid .service-artwork .service-art {
+    height: 74px;
+  }
+}
