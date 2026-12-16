@@ -413,6 +413,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: 'LunoMotion', href: LM, note: '11 n8n workflows rebuilt as one application' },
       { label: 'Your own server', href: '/services/your-own-server', note: 'Where the services run' },
       { label: 'Migrations', href: '/services/migrations', note: 'How parity is proven' },
+      { label: 'n8n vs Claude Code', href: '/blog/n8n-vs-claude-code', note: 'When to keep n8n, when to rebuild' },
     ],
   },
   {
