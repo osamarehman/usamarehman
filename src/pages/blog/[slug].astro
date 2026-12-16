@@ -149,6 +149,11 @@ const schema = [
   .blog-prose :global(th) { font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; text-transform: uppercase; color: var(--muted); }
   .blog-prose :global(img) { max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; }
 
+  /* One inline "Start a project" line per post, after the when-it-makes-sense section. Not part of the FAQ answers. */
+  .blog-prose :global(.blog-inline-cta) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding: 18px 20px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 8px; background: var(--surface); }
+  .blog-prose :global(.blog-inline-cta p) { flex: 1 1 28ch; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
+  .blog-prose :global(.blog-inline-cta a) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; }
+
   .blog-cta { margin-top: 70px; padding: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   .blog-cta h2 { max-width: 20ch; }
   .blog-cta > p:not(.mono-label) { max-width: 52ch; margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.7; }
