@@ -73,6 +73,10 @@ const blog = defineCollection({
     related: z.array(z.string()).default([]),
     // Emit FAQPage from the post's own "## ...?" sections (question = heading, answer = the text under it).
     faq: z.boolean().default(false),
+    // "Short answer" box under the subtitle: 1 to 2 sentences that answer the post's question. Copy from @copywriter.
+    shortAnswer: z.string().max(320).optional(),
+    // Slug of the page in src/data/services.ts the post belongs to. Linked from the /blog card.
+    service: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

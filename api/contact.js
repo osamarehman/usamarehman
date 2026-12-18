@@ -6,7 +6,8 @@
 
 const DEFAULT_TO = 'osamarehmanmughal@gmail.com';
 const DEFAULT_FROM = 'usamarehman.dev <hello@usamarehman.dev>';
-const LIMITS = { name: 120, email: 200, workflow: 5000, tools: 500 };
+const LIMITS = { name: 120, email: 200, workflow: 5000, tools: 500, from: 100 };
+const FROM_RE = /^[a-z0-9/-]{1,100}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (status, body) =>
@@ -33,6 +34,8 @@ export async function POST(request) {
   const email = clean('email');
   const workflow = clean('workflow');
   const tools = clean('tools') || 'Not specified';
+  // Page the reader came from, e.g. blog/n8n-vs-claude-code. Anything else is dropped.
+  const from = FROM_RE.test(clean('from')) ? clean('from') : '';
   const done = (status, body) =>
     isForm ? Response.redirect(new URL(body.ok ? '/?sent=1#contact' : '/?sent=0#contact', request.url), 303) : json(status, body);
 
@@ -46,7 +49,8 @@ export async function POST(request) {
   const key = process.env.EMAILIT_API_KEY;
   if (!key) return done(503, { ok: false, error: 'The form is not configured yet.' });
 
-  const text = `The workflow costing them the most hours:\n${workflow}\n\nTools involved:\n${tools}\n\nFrom:\n${name}\n${email}\n\nSent from the form on usamarehman.dev. Reply to this email to answer ${name}.`;
+  const cameFrom = from ? `\n\nCame from:\nhttps://www.usamarehman.dev/${from}` : '';
+  const text = `The workflow costing them the most hours:\n${workflow}\n\nTools involved:\n${tools}\n\nFrom:\n${name}\n${email}${cameFrom}\n\nSent from the form on usamarehman.dev. Reply to this email to answer ${name}.`;
 
   const res = await fetch('https://api.emailit.com/v2/emails', {
     method: 'POST',
@@ -55,7 +59,7 @@ export async function POST(request) {
       from: process.env.CONTACT_FROM || DEFAULT_FROM,
       to: [process.env.CONTACT_TO || DEFAULT_TO],
       reply_to: email,
-      subject: `Project enquiry from ${name}`,
+      subject: from ? `Project enquiry from ${name} (via /${from})` : `Project enquiry from ${name}`,
       text,
       tracking: false,
     }),

@@ -5,6 +5,8 @@ pubDate: 2026-12-16
 tags: ["Automation", "n8n"]
 related: ["transformula", "lunomotion"]
 faq: true
+service: replace-n8n-with-code
+shortAnswer: "Small workflows that can sit broken for a day stay in n8n. When a failure would stop the business, I rebuild it as code, like the four Transformula workflows that sent 2,047 check-in messages across 508 daily runs with no failures."
 ---
 
 Keep n8n when a workflow is simple and nothing breaks if it fails for a day. Rebuild it as code when the workflow holds the business together. I've built 42 n8n workflows since 2025, and I no longer use n8n in new builds. For Transformula I rebuilt four n8n workflows as coded services with Claude Code. They have sent 2,047 check-in messages across 508 daily runs with no failures.
@@ -46,7 +48,7 @@ The signs I look for are plain:
 - The logic has grown into many branches that only one person can follow.
 - You need to know exactly what ran on a given day, and why.
 
-<aside class="blog-inline-cta"><p>Send me the workflow that worries you most. I'll tell you whether to keep it in n8n or rebuild it.</p><a href="/#contact">Start a project ↗</a></aside>
+<aside class="blog-inline-cta"><p>Send me the workflow that worries you most. I'll tell you whether to keep it in n8n or rebuild it.</p><a href="/?from=blog/n8n-vs-claude-code#contact">Start a project ↗</a></aside>
 
 ## What happened after the rebuild?
 

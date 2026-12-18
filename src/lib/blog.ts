@@ -8,6 +8,14 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/**
+ * Link to the contact form that tells the form where the reader came from, e.g. contactHref('blog/n8n-vs-claude-code').
+ * The form copies `from` into a hidden field and the enquiry email names the page. Canonical stays "/".
+ */
+export function contactHref(from: string): string {
+  return `/?from=${from}#contact`;
+}
+
 export function readingMinutes(body = ''): number {
   const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
