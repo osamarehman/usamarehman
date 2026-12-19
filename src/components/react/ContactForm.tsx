@@ -18,10 +18,15 @@ export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
   const [draft, setDraft] = useState(`mailto:${SITE.email}`);
   const [sentTo, setSentTo] = useState('');
+  const [from, setFrom] = useState('');
 
   // Result of a no-JavaScript submit, which the function redirects back with ?sent=1 or ?sent=0.
   useEffect(() => {
-    const sent = new URLSearchParams(window.location.search).get('sent');
+    const params = new URLSearchParams(window.location.search);
+    const sent = params.get('sent');
+    // Page the reader came from (?from=blog/<slug>), sent with the enquiry. Same pattern the API accepts.
+    const source = params.get('from') || '';
+    if (/^[a-z0-9/-]{1,100}$/.test(source)) setFrom(source);
     if (sent === '1') setState('sent');
     if (sent === '0') setState('failed');
   }, []);
@@ -69,6 +74,7 @@ export default function ContactForm() {
           <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={200} placeholder="you@company.com" required />
         </div>
       </div>
+      <input type="hidden" name="from" value={from} />
       <div className="form-trap" aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
         <label htmlFor="company_website">Leave this empty</label>
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
