@@ -29,4 +29,10 @@ const { art } = Astro.props;
     <g class="art-accent art-trace"><path d="M240 38v38h38M122 105h55M122 116h44"/></g><circle class="art-blink" cx="240" cy="76" r="3" fill="var(--accent)"/>
     <text class="art-text" x="46" y="25">EXPENSES</text><text class="art-text art-text-accent" x="215" y="127">TRACKED</text>
   </>}
+  {art === 'mushaf' && <>
+    <g class="art-base"><path d="M160 34c-22-10-56-12-92-4v102c36-8 70-6 92 4M160 34c22-10 56-12 92-4v102c-36-8-70-6-92 4M160 34v102"/><path d="M80 48h64M80 58h64M80 68h64M80 78h64M80 88h64M80 98h64M80 108h64M80 118h52M176 48h64M176 58h64M176 68h64M176 78h64M176 88h64M176 98h64M176 108h64M176 118h52"/></g>
+    <g class="art-detail"><path d="M52 40v86M45 40h14M45 126h14M268 40v86M261 40h14M261 126h14"/></g>
+    <g class="art-accent art-trace"><path d="M176 58h64M176 68h64"/></g><circle class="art-blink" cx="160" cy="140" r="3" fill="var(--accent)"/>
+    <text class="art-text" x="80" y="24">16 LINE</text><text class="art-text" x="206" y="24">9 LINE</text><text class="art-text art-text-accent" x="128" y="154">PAGE BY PAGE</text>
+  </>}
 </svg>
