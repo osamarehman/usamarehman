@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-14';
+export const HOME_UPDATED = '2026-12-19';
 
 export const SITE = {
   name: 'Usama Rehman',
@@ -166,6 +166,15 @@ export const PRODUCTS = [
     proof: 'Open source under AGPL-3.0. Self-hosts with Docker Compose.',
     code: 'https://github.com/osamarehman/Hisaab',
     art: 'expense',
+  },
+  {
+    index: '05',
+    name: 'Sabiluna',
+    status: 'In closed testing',
+    description: 'An Islamic companion app for Android. Its Quran reader shows scanned Indo-Pak mushafs page by page, in two editions: the 16 line Taj Company mushaf and the 9 line Gaba Sons mushaf.',
+    proof: 'Page packs download on demand, checked by SHA-256.',
+    href: 'https://play.google.com/store/apps/details?id=com.usamarehman.sabiluna',
+    art: 'mushaf',
   },
 ];
 
