@@ -2,6 +2,7 @@
 title: "LEAP CRM alternatives: another tool, or your own CRM"
 description: "Three ways off LEAP: another roofing CRM, a custom one, or staying. What I learned moving 2,479 contacts and 2,704 jobs out of LEAP with 0 errors."
 pubDate: 2026-12-09
+updatedDate: 2026-12-19
 tags: ["Custom CRM", "Migrations"]
 related: ["capitol-improvements", "runova-crm"]
 faq: true

@@ -2,6 +2,7 @@
 title: "n8n vs Claude Code: when to keep n8n, when to rebuild"
 description: "I've built 42 n8n workflows since 2025 and no longer use it in new builds. When to keep n8n, when to rebuild it as code, and what 508 daily runs showed."
 pubDate: 2026-12-16
+updatedDate: 2026-12-19
 tags: ["Automation", "n8n"]
 related: ["transformula", "lunomotion"]
 faq: true
