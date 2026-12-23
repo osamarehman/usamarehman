@@ -159,6 +159,9 @@ const schema = [
   .blog-prose :global(th), .blog-prose :global(td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .blog-prose :global(th) { font-family: 'JetBrains Mono Variable', monospace; font-size: 10px; text-transform: uppercase; color: var(--muted); }
   .blog-prose :global(img) { max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; }
+  .blog-prose :global(figure) { margin: 28px 0 0; }
+  .blog-prose :global(figure img) { display: block; margin-top: 0; }
+  .blog-prose :global(figcaption) { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
   /* One inline "Start a project" line per post, after the when-it-makes-sense section. Not part of the FAQ answers. */
   .blog-prose :global(.blog-inline-cta) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding: 18px 20px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 8px; background: var(--surface); }
