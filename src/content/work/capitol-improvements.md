@@ -31,7 +31,7 @@ cover: ../../assets/work/capitol/00-cover-diagram.png
 coverAlt: "Diagram of the LEAP migration: 2,479 contacts and 2,704 jobs moved into a custom CRM with 0 errors, new records pulled every 15 minutes"
 coverCaption: Migration diagram · Project figures
 kind: migration
-updated: 2026-12-11
+updated: 2026-12-23
 featured: true
 links:
   - { label: Call the live phone agent, href: "tel:+12408203353" }

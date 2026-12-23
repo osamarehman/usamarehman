@@ -232,9 +232,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: true,
     offers: OFFERS,
+    updated: '2026-12-23',
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The phone agent in production' },
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'The CRM it books into' },
+      { label: 'AI receptionist cost', href: '/blog/ai-receptionist-cost', note: 'A real bill from 13 days' },
     ],
   },
   {
