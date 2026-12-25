@@ -41,6 +41,9 @@
 .service-questions h2 { max-width: 24ch; margin-top: 0; }
 .service-questions section > .mono-label + h2 { margin-top: 16px; }
 .service-body .case-body-aside span { line-height: 1.5; }
+/* Questions list: links to each FAQ answer, styled like the list it replaces. */
+.service-body .case-body-aside a.faq-link { margin-top: 0; color: var(--muted); line-height: 1.5; text-decoration: none; }
+.service-body .case-body-aside a.faq-link:hover, .service-body .case-body-aside a.faq-link:focus-visible { color: var(--accent-text); text-decoration: underline; }
 
 .service-related { padding-bottom: 60px; }
 .service-related > .mono-label { margin-bottom: 16px; }
