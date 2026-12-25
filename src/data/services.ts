@@ -42,6 +42,8 @@ export interface ServicePage {
   pricingLead?: string;
   /** Replaces PRICING_NOTE under the plans on this page. */
   pricingNote?: string;
+  /** One short line under the hero buttons, linking to the pricing block. */
+  priceLine?: string;
   /** Offer nodes for the Service JSON-LD. Same figures as the visible pricing block. */
   offers?: { name: string; price: string; description: string; monthly?: string }[];
   /** One result line appended to this service's entry in /llms.txt. */
@@ -186,10 +188,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       "I build AI phone agents that answer the call, check each sales rep's live calendar and book the appointment into your CRM. The one I built for Capitol Improvements, a roofing and exteriors company in Maryland, runs on VAPI. You can call the demo at [(240) 820-3353](tel:+12408203353).",
     proof: [
       { value: '(240) 820-3353', label: 'live demo line, call it and talk to the agent', client: 'Demo', href: 'tel:+12408203353' },
-      { value: 'Live', label: "checks each rep's calendar before it books", client: 'Capitol Improvements', href: CI },
-      { value: 'Into the CRM', label: 'appointments booked straight into the CRM', client: 'Capitol Improvements', href: CI },
+      { value: '32 inspections', label: 'booked from live calls in 13 days, each after a live calendar check', client: 'Capitol Improvements', href: CI },
+      { value: '$18.59 call cost', label: 'voice and AI usage across all 207 calls in those 13 days', client: 'Capitol Improvements', href: CI },
       { value: 'Chatbot', label: 'website chatbot that answers from company knowledge and books against the same calendars', client: 'Capitol Improvements', href: CI },
     ],
+    priceLine: 'Managed: $999 setup, then $149 a month. Own server: $5,999 once. Call and AI usage is billed by the providers.',
     whoFor:
       "Businesses where a missed call is a missed appointment, and where booking means checking several sales reps' calendars by hand.",
     whoNotFor: NOT_FOR_LINE,
