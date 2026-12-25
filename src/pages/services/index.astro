@@ -29,6 +29,7 @@ const schema = [
     { name: 'Services', path: '/services' },
   ]),
 ];
+import { contactHref } from '../../lib/blog';
 ---
 
 <BaseLayout title={SERVICES_INDEX.title} description={SERVICES_INDEX.description} schema={schema}>
@@ -59,6 +60,6 @@ const schema = [
 
   <nav class="next-project shell" aria-label="Start a project" data-reveal>
     <span class="mono-label">Next step</span>
-    <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+    <a href={contactHref('services')}><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
   </nav>
 </BaseLayout>

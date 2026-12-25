@@ -133,6 +133,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'It includes what your team uses. For Capitol Improvements that meant Flask, React and PostgreSQL, trade estimating, an in-home sales deck and e-signature. An [AI phone agent](/services/ai-phone-agent) and a website chatbot book into it, a neighbor postcard system has taken 1,814 orders for 611 houses, and an MCP server lets AI agents work with it. Instant quotes on your website can be priced from your own system too, as in the [heat pump configurator](/work/climartis) I built for Soleco in Switzerland.',
       },
       {
+        q: 'What does a custom CRM cost?',
+        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app, the code and the server are yours. It includes 3 months of care. After that, care is optional at $149 a month. On both plans AI usage is billed to you directly by your AI provider. The same two plans apply to AI phone agents and automations.',
+      },
+      {
         q: 'Can you move our data out of LEAP or another CRM?',
         a: 'Yes. I moved 2,479 contacts and 2,704 jobs out of LEAP with 0 errors. While both systems ran, a sync pulled new LEAP records into the new CRM every 15 minutes. Here is [how I run migrations](/services/migrations).',
       },
@@ -149,10 +153,6 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'Within 30 days, on both plans. Everything is set up and running in that time.',
       },
       {
-        q: 'What does a custom CRM cost?',
-        a: 'There are two plans. Managed is $999 once for the setup, then $149 a month, and the server is included. Own server is $5,999 once, and the app, the code and the server are yours. It includes 3 months of care. After that, care is optional at $149 a month. On both plans AI usage is billed to you directly by your AI provider. The same two plans apply to AI phone agents and automations.',
-      },
-      {
         q: 'How are changes shipped after launch?',
         a: 'Through a review-and-deploy pipeline. Each change is gated on tests, reviewed by Claude and rolled back automatically if it fails. For Capitol Improvements it has shipped more than 300 changes, each gated on 4,100+ automated tests.',
       },
@@ -163,6 +163,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: true,
     offers: OFFERS,
+    updated: '2026-12-25',
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The roofing CRM and the LEAP migration' },
       { label: 'Runova CRM', href: '/work/runova-crm', note: 'My own CRM product for home-improvement contractors' },
@@ -198,6 +199,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: "It answers the call, checks each sales rep's live calendar and books the appointment into the CRM. The booking lands in the system your team already works in.",
       },
       {
+        q: 'What does an AI phone agent cost?',
+        a: 'The same two plans as everything I build. Managed is $999 setup, then $149 a month, with the server included. Own server is $5,999 once with 3 months of care included, then care is optional at $149 a month. Call and AI usage is billed to you by the voice and AI providers. For Capitol Improvements, 13 days of live calls cost $18.59 in total.',
+      },
+      {
         q: 'What is it built on?',
         a: 'The phone agent runs on VAPI, a voice orchestration platform for AI phone calls. Across my builds I use the Claude API, OpenAI and Gemini.',
       },
@@ -225,14 +230,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'Who runs it after launch?',
         a: 'I do. I build it, deploy it and keep running it.',
       },
-      {
-        q: 'What does an AI phone agent cost?',
-        a: 'The same two plans as everything I build. Managed is $999 setup, then $149 a month, with the server included. Own server is $5,999 once with 3 months of care included, then care is optional at $149 a month. Call and AI usage is billed to you by the voice and AI providers. For Capitol Improvements, 13 days of live calls cost $18.59 in total.',
-      },
     ],
     pricing: true,
     offers: OFFERS,
-    updated: '2026-12-23',
+    updated: '2026-12-25',
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The phone agent in production' },
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'The CRM it books into' },
@@ -444,6 +445,10 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: 'Yes. For Capitol Improvements I moved 2,479 contacts and 2,704 jobs out of LEAP with 0 errors. While both systems ran, a sync pulled new LEAP records across every 15 minutes, so the new CRM stayed current during the changeover.',
       },
       {
+        q: 'What does a migration cost?',
+        a: 'Nothing. The migration itself is free, with or without a new build. If your data moves into a system I build, you pay for that system on one of two plans: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once.',
+      },
+      {
         q: 'How do you prove nothing was lost?',
         a: 'I check the new system against the old one before the switch. For the hotel KPI dashboard that meant 2,382 data points with 0 mismatches.',
       },
@@ -459,11 +464,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'What do you migrate to?',
         a: 'To a [custom CRM](/services/custom-crm), or to another system on [its own server](/services/your-own-server), managed by me or in your own cloud account. The migration is free either way.',
       },
-      {
-        q: 'What does a migration cost?',
-        a: 'Nothing. The migration itself is free, with or without a new build. If your data moves into a system I build, you pay for that system on one of two plans: Managed at $999 setup and $149 a month with the server included, or Own server at $5,999 once.',
-      },
     ],
+    updated: '2026-12-25',
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The LEAP migration and the Webflow move' },
       { label: 'LunoMotion', href: LM, note: 'The hotel KPI dashboard migration' },

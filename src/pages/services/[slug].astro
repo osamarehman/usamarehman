@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ArrowRight, ArrowUpRight } from '../../components/Icons';
 import { PROCESS } from '../../data/site';
 import { PRICING, PRICING_NOTE, SERVICE_PAGES, STAY_ON, answerHtml, answerText, type ServicePage } from '../../data/services';
+import { contactHref } from '../../lib/blog';
 import { absolute, breadcrumbs, ref, PERSON_ID, WEBSITE_ID } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -12,6 +13,9 @@ export function getStaticPaths() {
 interface Props { service: ServicePage; index: number }
 const { service, index } = Astro.props;
 const pageUrl = absolute(`/services/${service.slug}`);
+const contact = contactHref(`services/${service.slug}`);
+/** Anchor id for each FAQ question, so the Questions list can link to it. */
+const questionIds = service.questions.map((item, i) => `q-${String(i + 1).padStart(2, '0')}-${item.q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48).replace(/-$/, '')}`);
 const caseStudy = service.related.find((item) => item.href.startsWith('/work/'));
 
 const schema = [
@@ -91,7 +95,7 @@ const schema = [
         <div class="case-intro">
           <p class="service-answer" set:html={answerHtml(service.answer)} />
           <div class="case-links">
-            <a class="button button-small" href="/#contact">Start a project <ArrowUpRight size={14} /></a>
+            <a class="button button-small" href={contact}>Start a project <ArrowUpRight size={14} /></a>
             {caseStudy && <a class="button button-small button-secondary" href={caseStudy.href}>Read the case study <ArrowUpRight size={14} /></a>}
           </div>
         </div>
@@ -131,7 +135,7 @@ const schema = [
               <p class="mono-label">{plan.name}</p>
               <p class="pricing-price"><strong>{plan.price}</strong> <span>{plan.then}</span></p>
               <ul>{plan.points.map((point) => <li>{point}</li>)}</ul>
-              <a class="button button-small" href="/#contact">Start a project <ArrowUpRight size={14} /></a>
+              <a class="button button-small" href={contact}>Start a project <ArrowUpRight size={14} /></a>
             </div>
           ))}
         </div>
@@ -159,13 +163,13 @@ const schema = [
     <div class="case-body shell service-body">
       <aside class="case-body-aside" data-reveal>
         <p class="mono-label">Questions</p>
-        {service.questions.map((item, i) => <span>{String(i + 1).padStart(2, '0')} · {item.q}</span>)}
-        <a href="/#contact">Start a project ↗</a>
+        {service.questions.map((item, i) => <a class="faq-link" href={`#${questionIds[i]}`}>{String(i + 1).padStart(2, '0')} · {item.q}</a>)}
+        <a href={contact}>Start a project ↗</a>
       </aside>
       <div class="case-sections service-questions">
-        {service.questions.map((item) => (
+        {service.questions.map((item, i) => (
           <section data-reveal>
-            <h2>{item.q}</h2>
+            <h2 id={questionIds[i]}>{item.q}</h2>
             <p set:html={answerHtml(item.a)} />
           </section>
         ))}
@@ -195,7 +199,7 @@ const schema = [
 
     <nav class="next-project shell" aria-label="Start a project" data-reveal>
       <span class="mono-label">Next step</span>
-      <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+      <a href={contact}><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
     </nav>
   </article>
 </BaseLayout>
