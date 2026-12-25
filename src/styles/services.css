@@ -12,6 +12,9 @@
 .service-answer { color: var(--ink-soft, var(--ink)); font-size: 15px; line-height: 1.75; }
 .service-answer a, .service-questions a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .service-page .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.case-intro .service-price-line { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.service-price-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.service-price-line a:hover, .service-price-line a:focus-visible { color: var(--accent-text); text-decoration-color: currentColor; }
 
 .service-proof > a, .service-proof > div { display: flex; min-height: 130px; flex-direction: column; justify-content: center; gap: 10px; padding: 22px; border-right: 1px solid var(--line); transition: background 0.25s ease; }
 .service-proof > a:first-child, .service-proof > div:first-child { padding-left: 0; }

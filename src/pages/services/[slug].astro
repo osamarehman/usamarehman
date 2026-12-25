@@ -98,6 +98,7 @@ const schema = [
             <a class="button button-small" href={contact}>Start a project <ArrowUpRight size={14} /></a>
             {caseStudy && <a class="button button-small button-secondary" href={caseStudy.href}>Read the case study <ArrowUpRight size={14} /></a>}
           </div>
+          {service.priceLine && service.pricing && <p class="service-price-line"><a href="#pricing-title">{service.priceLine}</a></p>}
         </div>
       </div>
     </header>
