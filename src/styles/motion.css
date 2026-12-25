@@ -47,11 +47,11 @@ html.theme-switching::view-transition-new(root) { z-index: 1; }
   transition: none;
 }
 
-:is(.hero-copy, .hero-proof, .products-grid, .skills-table, .more-work, .about-copy, .case-metrics, .gallery-grid, .contact-aside, .service-filters, .contact-heading, .page-hero):not(.is-visible) > * {
+:is(.hero-copy, .hero-proof, .products-grid, .skills-table, .more-work, .about-copy, .case-metrics, .gallery-grid, .contact-aside, .service-filters, .contact-heading, .page-hero)[data-reveal]:not(.is-visible) > * {
   opacity: 0;
 }
 
-:is(.hero-copy, .hero-proof, .products-grid, .skills-table, .more-work, .about-copy, .case-metrics, .gallery-grid, .contact-aside, .service-filters, .contact-heading, .page-hero).is-visible > * {
+:is(.hero-copy, .hero-proof, .products-grid, .skills-table, .more-work, .about-copy, .case-metrics, .gallery-grid, .contact-aside, .service-filters, .contact-heading, .page-hero)[data-reveal].is-visible > * {
   animation: rise-in 0.8s var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * var(--step, 70ms));
 }
