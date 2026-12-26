@@ -27,7 +27,7 @@ ${post.data.tags.map((tag) => `      <category>${escape(tag)}</category>`).join(
     <title>${escape(`${SITE.name}: notes`)}</title>
     <link>${new URL('/blog', SITE.url)}</link>
     <atom:link href="${new URL('/rss.xml', SITE.url)}" rel="self" type="application/rss+xml" />
-    <description>${escape('Write-ups from the custom CRMs, AI phone agents and coded automations I build and run for clients.')}</description>
+    <description>${escape('Plain write-ups from the AI systems I build and run: n8n vs Claude Code, what an AI receptionist costs, LEAP CRM alternatives and more.')}</description>
     <language>en</language>
 ${posts[0] ? `    <lastBuildDate>${posts[0].data.pubDate.toUTCString()}</lastBuildDate>\n` : ''}${items}
   </channel>

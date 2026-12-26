@@ -4,19 +4,19 @@ import profile from '../assets/profile.png';
 import { SITE, SKILLS } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 
-const statement = 'Ordinary code on its own server. I do the architecture and the review, and I stay on to run it.';
+const statement = 'Ordinary code on its own server. Your team makes its own edits through a chat-based agent. I do the architecture and the review.';
 ---
 
 <section class="section shell" id="about" aria-labelledby="about-title">
-  <SectionHeading id="about-title" index="04" label="about" title="One person for the build," accent="and what comes after." />
+  <SectionHeading id="about-title" index="04" label="about" title="One person for the build," accent="and a system that keeps working." />
   <div class="about-grid">
     <div class="about-main">
       <p class="about-statement" data-reveal>
         {statement.split(' ').map((word, index) => <span style={`--word-index:${index}`}>{word}{' '}</span>)}
       </p>
       <div class="about-copy" data-reveal>
-        <p>I work with any business tied to a CRM, a billing system or no-code workflows it has outgrown. So far that covers roofing and exteriors, home building, gyms and coaching, an automation agency, M&A deal sourcing, sign manufacturing, hotels, solar sales and heat pumps.</p>
-        <p>I write ordinary code. No n8n, Zapier or Make in new builds. Everything runs on its own server with encrypted backups and a written runbook. I can host it for you, or you can own the app, the code and the server outright.</p>
+        <p>I build AI-powered systems for any business that has outgrown its CRM, billing system or no-code workflows. They keep working, and keep improving, when I'm not around. So far that covers roofing and exteriors, home building, gyms and coaching, an automation agency, M&A deal sourcing, sign manufacturing, hotels, solar sales and heat pumps.</p>
+        <p>I write ordinary code. No n8n, Zapier or Make in new builds. Everything runs on its own server with encrypted backups and a written runbook. Your team gets a chat-based agent to make its own edits and handle maintenance, so it doesn't need me for every change. I host and run it for you, or you own the app, the code and the server on the Own server plan.</p>
         <p>I build with Claude Code and I do the architecture and the review myself. Changes ship through a test-gated pipeline with automatic rollback.</p>
         <p><strong>If a cheap off-the-shelf tool already does the job, buy the tool.</strong> I'll tell you that on the first call.</p>
       </div>
