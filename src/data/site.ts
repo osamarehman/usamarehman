@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-19';
+export const HOME_UPDATED = '2026-12-26';
 
 export const SITE = {
   name: 'Usama Rehman',
@@ -7,10 +7,8 @@ export const SITE = {
   location: 'Hyderabad, Pakistan',
   timezone: 'UTC+5',
   email: 'osamarehmanmughal@gmail.com',
-  headline: 'I build the systems a business runs on, and I stay on to run them.',
-  lead: 'Custom CRMs, AI phone agents and coded automations, built for your business. I host and run them for you, or you own them outright.',
+  lead: 'AI systems like custom CRMs and AI agents, plus a chat-based agent for edits. I host and run it, or you own the code and the server on the Own server plan.',
   audience: 'For roofing, construction, gym and coaching businesses that have outgrown their CRM, billing system or no-code tools.',
-  intro: 'I build the CRM, the automations and the AI agents a business runs on, deploy each one on its own server, hosted by me or owned by the client, and stay on to run them. One roofing company in Maryland has kept me for three years.',
   hours: 'I work US and Australian business hours.',
   url: 'https://www.usamarehman.dev',
   links: {
@@ -107,9 +105,9 @@ export const SERVICES = [
   },
   {
     index: '09',
-    title: 'I stay on to run it',
+    title: 'I run it, your team edits it',
     category: 'team',
-    description: 'I build it, deploy it and keep running it.',
+    description: 'I build it, deploy it and keep it running. Your team gets a chat-based agent to make its own edits by chatting with it.',
     note: 'One client kept me for three years.',
     art: 'operate',
   },

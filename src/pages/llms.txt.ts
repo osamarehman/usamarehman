@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
 
   const text = `# ${SITE.name}
 
-> ${SITE.name} is an independent systems and AI engineer based in ${SITE.location} (${SITE.timezone}), working remotely with businesses in the US, Australia and Europe. He builds custom CRMs, AI phone agents, member portals and coded automations for businesses that have outgrown their CRM, billing system or no-code workflows, deploys each one on its own server, hosted by him or owned by the client, and stays on to run them.
+> ${SITE.name} is an independent systems and AI engineer based in ${SITE.location} (${SITE.timezone}), working remotely with businesses in the US, Australia and Europe. He builds AI-powered workflows and systems that keep working, and keep improving, when he is not around, and hands each client a chat-based agent its team uses to make its own edits and handle maintenance. Examples are custom CRMs, AI phone agents, member portals and coded automations for businesses that have outgrown their CRM, billing system or no-code workflows. Each runs on its own server, hosted by him or owned by the client on the Own server plan, and he stays on to run them.
 
 Facts:
 - 30+ clients since 2022, mainly roofing and construction, gyms and coaching, and M&A.
