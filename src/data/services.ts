@@ -5,7 +5,7 @@
 
 // Sitemap lastmod for the service pages and /services. Bump it when copy shared by every
 // service page changes. A page whose own copy changes gets its own `updated` date below.
-export const SERVICES_UPDATED = '2026-12-09';
+export const SERVICES_UPDATED = '2026-12-26';
 
 export interface ProofItem {
   value: string;
@@ -92,14 +92,14 @@ export const OFFERS = [
 
 export const NOT_FOR_LINE = "If a cheap off-the-shelf tool already does the job, buy the tool. I'll tell you that on the first call.";
 
-export const STAY_ON = 'I build it, deploy it and keep running it. Capitol Improvements kept me for three years, from July 2023 to September 2026.';
+export const STAY_ON = 'I build it, deploy it and keep running it. Your team gets a chat-based agent to make its own edits. Capitol Improvements kept me for three years, from July 2023 to September 2026.';
 
 export const SERVICES_INDEX = {
-  title: 'Services: custom CRMs, AI phone agents, automations | Usama Rehman',
-  description: 'Seven things I build for businesses that have outgrown a CRM, a billing system or no-code workflows. Ordinary code on its own server, hosted by me or yours outright.',
+  title: 'Services: AI workflows, agents, custom CRMs | Usama Rehman',
+  description: 'Seven things I build for businesses that have outgrown a CRM, a billing system or no-code workflows. AI systems that keep working, with a chat-based agent.',
   h1: 'What I build',
   entity:
-    "I'm Usama Rehman, an independent systems and AI engineer in Hyderabad, Pakistan, working US and Australian business hours. I build custom CRMs, AI phone agents, member portals and coded automations for roofing and exteriors, home building, gyms and coaching, M&A deal sourcing and other businesses that have outgrown their tools. Everything runs on its own server, hosted by me or owned by the client, and I stay on to run it.",
+    "I'm Usama Rehman, an independent systems and AI engineer in Hyderabad, Pakistan, working US and Australian business hours. I build AI-powered workflows and systems, such as custom CRMs, AI phone agents, member portals and coded automations, for roofing and exteriors, home building, gyms and coaching, M&A deal sourcing and other businesses that have outgrown their tools. Your team gets a chat-based agent to make its own edits and handle maintenance, without waiting on me for every change. Everything runs on its own server. I host it and stay on to run it, or the client owns the app, the code and the server on the Own server plan.",
 };
 
 const CI = '/work/capitol-improvements';
