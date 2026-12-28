@@ -2,6 +2,7 @@
 title: "AI receptionist cost: the bill from 13 days of calls"
 description: "What an AI receptionist costs to run and to build. One roofing company's real numbers: 207 calls and 32 booked inspections in 13 days for $18.59 in calls."
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 tags: ["AI phone agents", "Pricing"]
 related: ["capitol-improvements"]
 faq: true
@@ -34,7 +35,7 @@ Each of the 32 inspections came from a different caller. Each one was booked aft
 
 The agent runs on VAPI, a voice orchestration platform. Before it offers a time, it checks the sales reps' LEAP calendar and their appointments in the CRM. So it only offers slots that are open. Then it books the inspection into the [custom CRM](/services/custom-crm) I built for Capitol. If you're on LEAP and thinking about a move, I wrote about [LEAP CRM alternatives](/blog/leap-crm-alternatives).
 
-One more thing about those 13 days. I was Capitol's sole developer from July 2023 to September 2026, and that engagement has ended. The agent I built is still taking Capitol's calls. Those 207 calls ran without me watching them day to day.
+One more thing about those 13 days. I was Capitol's sole developer from July 2023 to September 2026, and that engagement has ended. Those 207 calls ran without me watching them day to day. Capitol has since switched the agent off for now: it brought in more leads than their team could handle.
 
 ## What does it cost per booked appointment?
 
