@@ -68,7 +68,7 @@ const runova = work.find((entry) => entry.id === 'runova-crm');
       ))}
       <a class="text-link all-work-link" href="/work">Browse all work <span>→</span></a>
       {latestNote && (
-        <p class="latest-note"><span class="mono-label">Latest note</span> <a class="text-link" href={`/blog/${latestNote.id}`}>{latestNote.data.title} <span>→</span></a></p>
+        <p class="latest-note"><span class="mono-label">Latest note</span> <a class="text-link" href={`/blog/${latestNote.id}`}>{latestNote.data.title} <span>→</span></a> <a class="text-link" href="/blog">All notes <span>→</span></a></p>
       )}
     </div>
   </section>
