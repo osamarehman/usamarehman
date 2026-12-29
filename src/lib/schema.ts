@@ -87,8 +87,8 @@ export const productNodes = [
     name: 'Runova',
     url: 'https://runova.dev',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Web, iOS, Android',
-    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.',
+    operatingSystem: 'Web',
+    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI in the browser, on a Linux server you connect over SSH. Sessions survive closed tabs and dropped connections.',
     creator: ref(PERSON_ID),
   },
   {

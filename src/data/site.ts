@@ -140,8 +140,8 @@ export const PRODUCTS = [
   {
     index: '02',
     name: 'Runova',
-    status: 'Web, iOS and Android',
-    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own. Sessions survive closed tabs and dropped connections. The phone apps run the same agents, and rooms let agents on different machines message each other.',
+    status: 'Web app, on your own server',
+    description: 'Runs Claude Code, Codex, Gemini CLI or any coding CLI on a Linux server you connect over SSH. Sessions survive closed tabs and dropped connections, with live preview links, a file manager in the browser and hands-free voice prompts.',
     proof: '165 changes gated, reviewed, merged and deployed against 832 backend tests.',
     href: 'https://runova.dev',
     art: 'terminal',

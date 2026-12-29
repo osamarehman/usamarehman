@@ -41,7 +41,7 @@ ${clientWork.map(caseLine).join('\n')}
 
 ## Products
 
-- [Runova](https://runova.dev): runs Claude Code, Codex, Gemini CLI or any coding CLI on a server you own, on web, iOS and Android.
+- [Runova](https://runova.dev): runs Claude Code, Codex, Gemini CLI or any coding CLI in the browser, on a Linux server you connect over SSH. Sessions survive closed tabs and dropped connections. 14-day free trial, no card needed, then $49.99 a month.
 ${productWork.map(caseLine).join('\n')}
 - [Runova CRM public demo](https://crm.runova.dev): the live demo of Runova CRM, with demo data.
 - [SureCaller](https://play.google.com/store/apps/details?id=com.surecaller.app): Android caller-ID app, on Google Play in Pakistan only. Names unknown callers, blocks spam, alerts your family about reported scam numbers. Server code is open source (AGPL-3.0): https://github.com/osamarehman/surecaller-server
