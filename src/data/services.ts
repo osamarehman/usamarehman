@@ -5,7 +5,7 @@
 
 // Sitemap lastmod for the service pages and /services. Bump it when copy shared by every
 // service page changes. A page whose own copy changes gets its own `updated` date below.
-export const SERVICES_UPDATED = '2026-12-26';
+export const SERVICES_UPDATED = '2026-12-29';
 
 export interface ProofItem {
   value: string;
