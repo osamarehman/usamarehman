@@ -138,7 +138,7 @@ def main():
         elif name.startswith('blog-'):
             cards[name] = ('Notes · from production', main_t, '', first_sentence(desc))
         elif name == 'home':
-            cards[name] = ('Custom CRMs · AI phone agents · Automations', main_t, tail, 'On a server you own. Clients in the US, Australia and Europe.')
+            cards[name] = ('AI workflows · AI agents · Custom CRMs', main_t, tail, "A chat-based agent for your team's edits. Clients in the US, Australia and Europe.")
         else:
             cards[name] = ({'work': 'Work', 'blog': 'Notes'}.get(name, 'Services'), main_t, tail, first_sentence(desc))
     out = os.path.join(REPO, 'public/og'); os.makedirs(out, exist_ok=True)
