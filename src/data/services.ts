@@ -252,7 +252,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     description: 'Member and client portals that mirror your billing system. 42,000 members and 85,000 contracts mirrored from PerfectGym for a Perth gym group.',
     h1: 'Member portals built on PerfectGym, Trainerize and Stripe',
     serviceType: 'Member portal development',
-    updated: '2026-12-14',
+    updated: '2026-12-30',
     answer:
       'I build member and client portals that mirror your billing or membership system, so members see their own data in one portal. For Transformula and Chasing Better 247, a coaching business and a gym group in Perth, the portals mirror 42,000 members and 85,000 contracts from PerfectGym. The enrollment pipeline created 7,564 training-app accounts on launch day.',
     proof: [
@@ -299,6 +299,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     offers: OFFERS,
     related: [
       { label: 'Transformula and Chasing Better 247', href: TF, note: 'The portals, with screenshots' },
+      { label: 'PerfectGym API', href: '/blog/perfectgym-api', note: 'Two live portals, 42,000 members' },
       { label: 'Replace n8n with code', href: '/services/replace-n8n-with-code', note: 'No-code workflows rebuilt as services' },
       { label: 'Your own server', href: '/services/your-own-server', note: 'Where the member data lives' },
     ],
