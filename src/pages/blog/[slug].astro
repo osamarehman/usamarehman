@@ -161,6 +161,8 @@ const schema = [
   .blog-prose :global(img) { max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; }
   .blog-prose :global(figure) { margin: 28px 0 0; }
   .blog-prose :global(figure img) { display: block; margin-top: 0; }
+  /* Tall phone screenshots: keep them at phone width instead of the full column. */
+  .blog-prose :global(figure.is-phone img) { width: 100%; max-width: 320px; }
   .blog-prose :global(figcaption) { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
   /* One inline "Start a project" line per post, after the when-it-makes-sense section. Not part of the FAQ answers. */
