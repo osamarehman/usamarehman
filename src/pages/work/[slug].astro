@@ -26,6 +26,8 @@ let next = allWork[(currentIndex + 1) % allWork.length];
 if (related && next.id === related.id) next = allWork[(currentIndex + 2) % allWork.length];
 
 const pageUrl = absolute(`/work/${entry.id}`);
+// Contact form link that tells Usama which case study the enquiry came from (same ?from= pattern as the blog).
+const contactHref = `/?from=work/${entry.id}#contact`;
 const schema = [
   {
     '@type': 'Article',
@@ -77,7 +79,8 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
         <div class="case-intro">
           <p>{data.answer ?? data.summary}</p>
           <div class="case-links">
-            {data.links.map((link) => <a class="button button-small" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<ArrowUpRight size={14} /></a>)}
+            <a class="button button-small" href={contactHref}>Start a project<ArrowUpRight size={14} /></a>
+            {data.links.map((link) => <a class="button button-small button-secondary" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<ArrowUpRight size={14} /></a>)}
           </div>
         </div>
       </div>
@@ -180,7 +183,7 @@ const services = (WORK_SERVICES[entry.id] ?? []).map((slug) => SERVICE_PAGES.fin
 
     <nav class="next-project case-cta shell" aria-label="Start a project" data-reveal>
       <span class="mono-label">Need something like this</span>
-      <a href="/#contact"><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
+      <a href={contactHref}><span><small>Send me the workflow</small>Start a project</span><ArrowRight size={30} /></a>
     </nav>
 
     <nav class="next-project shell" aria-label="Next project" data-reveal>
