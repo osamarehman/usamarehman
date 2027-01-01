@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-29';
+export const HOME_UPDATED = '2026-12-30';
 
 export const SITE = {
   name: 'Usama Rehman',
