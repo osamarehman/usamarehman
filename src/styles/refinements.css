@@ -1354,3 +1354,14 @@ h1, h2, h3, h1 em, h1 > span, h2 em, .button, .text-link, .next-project > a > sp
     height: 74px;
   }
 }
+
+/* Phones: Upwork proof straight under the hero copy, before the hero figure (UX review 1 Jan 2027). */
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero-grid { display: contents; }
+  .hero-copy { order: 1; }
+  .hero-proof { order: 2; margin-top: 36px; }
+  .hero-proof-foot { order: 3; }
+  .hero-visual { order: 4; margin-top: 32px; }
+  .client-rail { order: 5; }
+}
