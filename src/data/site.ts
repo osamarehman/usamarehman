@@ -1,5 +1,5 @@
 // Sitemap lastmod for the home page. Bump it with every copy change on the home page.
-export const HOME_UPDATED = '2026-12-30';
+export const HOME_UPDATED = '2027-01-01';
 
 export const SITE = {
   name: 'Usama Rehman',
@@ -52,7 +52,7 @@ export const SERVICES = [
     title: 'AI phone agent',
     category: 'build',
     description: 'A phone agent that checks live calendars and books into your CRM.',
-    note: 'Call the demo at (240) 820-3353.',
+    note: 'Get a free recording of it answering as your company.',
     art: 'phone',
   },
   {

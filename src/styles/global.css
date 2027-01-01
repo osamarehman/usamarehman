@@ -519,7 +519,7 @@ html[data-theme='dark'] .theme-moon { display: none !important; }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 45px; }
   .contact-heading { grid-template-columns: 1fr; gap: 24px; }
   .contact-grid { grid-template-columns: 1fr; }
-  .contact-aside { display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-aside { display: grid; grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
   .case-hero-grid { grid-template-columns: 1fr; gap: 34px; }

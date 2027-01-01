@@ -2,7 +2,7 @@
 title: "AI receptionist cost: the bill from 13 days of calls"
 description: "What an AI receptionist costs to run and to build. One roofing company's real numbers: 207 calls and 32 booked inspections in 13 days for $18.59 in calls."
 pubDate: 2026-12-23
-updatedDate: 2026-12-28
+updatedDate: 2027-01-01
 tags: ["AI phone agents", "Pricing"]
 related: ["capitol-improvements"]
 faq: true
@@ -100,7 +100,7 @@ Whoever you buy from, ask to see bookings in a calendar. The calendar above is t
 
 ## Can I hear one before I pay for anything?
 
-Yes. Call [(240) 820-3353](tel:+12408203353) and talk to the agent. Talk to it the way your customers would.
+Yes. I'll make you a free recording of the agent answering as your company, before you pay anything. Ask for it when you start a project.
 
 If you're in Australia: yes, I build it the same way. You get an Australian number, your hours in your time zone, and bookings into your calendar or CRM.
 
