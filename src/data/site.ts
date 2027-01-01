@@ -7,7 +7,7 @@ export const SITE = {
   location: 'Hyderabad, Pakistan',
   timezone: 'UTC+5',
   email: 'osamarehmanmughal@gmail.com',
-  lead: 'AI systems like custom CRMs and AI agents, plus a chat-based agent for edits. I host and run it, or you own the code and the server on the Own server plan.',
+  lead: 'I build custom CRMs, AI phone agents and coded automations, and I keep them running. I host them for you, or you own the code and the server on the Own server plan.',
   audience: 'For roofing, construction, gym and coaching businesses that have outgrown their CRM, billing system or no-code tools.',
   hours: 'I work US and Australian business hours.',
   url: 'https://www.usamarehman.dev',
