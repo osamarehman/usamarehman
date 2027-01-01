@@ -32,7 +32,6 @@ const hasPosts = (await getPosts()).length > 0;
       <p class="mono-label">Direct</p>
       {hasPosts && <a href="/blog">Notes from production</a>}
       <a href={`mailto:${SITE.email}`}>{SITE.email} <span>↗</span></a>
-      <a href="tel:+12408203353">AI phone agent demo <span>↗</span></a>
       <p class="footer-time"><span class="status-dot"></span><span data-local-clock>UTC+5</span></p>
     </div>
   </div>

@@ -178,16 +178,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: 'ai-phone-agent',
     name: 'AI phone agent',
     short: 'A phone agent that checks live calendars and books into your CRM.',
-    headline: 'Call the demo at (240) 820-3353',
+    headline: 'Hear a recording before you pay',
     title: 'AI receptionist and phone agent for roofing companies | Usama Rehman',
-    description: 'An AI phone agent on VAPI that checks each rep\'s live calendar and books into your CRM. 32 roof inspections booked in 13 days. Demo: (240) 820-3353.',
+    description: 'An AI phone agent on VAPI that checks each rep\'s live calendar and books into your CRM. 32 roof inspections booked in 13 days. Hear a free recording first.',
     result: 'In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59.',
     h1: 'AI receptionist for roofing companies and contractors',
     serviceType: 'AI phone agent development',
     answer:
-      "I build AI phone agents that answer the call, check each sales rep's live calendar and book the appointment into your CRM. The one I built for Capitol Improvements, a roofing and exteriors company in Maryland, runs on VAPI. You can call the demo at [(240) 820-3353](tel:+12408203353).",
+      "I build AI phone agents that answer the call, check each sales rep's live calendar and book the appointment into your CRM. The one I built for Capitol Improvements, a roofing and exteriors company in Maryland, runs on VAPI.",
     proof: [
-      { value: '(240) 820-3353', label: 'live demo line, call it and talk to the agent', client: 'Demo', href: 'tel:+12408203353' },
       { value: '32 inspections', label: 'booked from live calls in 13 days, each after a live calendar check', client: 'Capitol Improvements', href: CI },
       { value: '$18.59 call cost', label: 'voice and AI usage across all 207 calls in those 13 days', client: 'Capitol Improvements', href: CI },
       { value: 'Chatbot', label: 'website chatbot that answers from company knowledge and books against the same calendars', client: 'Capitol Improvements', href: CI },
@@ -222,10 +221,6 @@ export const SERVICE_PAGES: ServicePage[] = [
         a: "I read the calls. When I analysed the live agent's real calls, 9 of 29 conversations ended in a booking. That analysis is what I rebuilt the agent from. In 13 days, the voice agent booked 32 roof inspections from live calls, for a total call cost of $18.59.",
       },
       {
-        q: 'Can I try it?',
-        a: 'Yes. Call [(240) 820-3353](tel:+12408203353) and talk to it.',
-      },
-      {
         q: 'Is there a website version?',
         a: "Capitol Improvements also has a website chatbot. It answers from company knowledge and books against the same sales reps' calendars in real time.",
       },
@@ -236,7 +231,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: true,
     offers: OFFERS,
-    updated: '2026-12-25',
+    updated: '2027-01-01',
     related: [
       { label: 'Capitol Improvements', href: CI, note: 'The phone agent in production' },
       { label: 'Custom CRM', href: '/services/custom-crm', note: 'The CRM it books into' },
